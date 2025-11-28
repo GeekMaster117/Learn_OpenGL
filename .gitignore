@@ -45,3 +45,6 @@ emsdk/
 
 # build files
 build/
+
+# VS Code
+.vscode/
