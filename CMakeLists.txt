@@ -5,10 +5,10 @@ project(WebGLDemo)
 set(CMAKE_C_COMPILER emcc)
 set(CMAKE_CXX_COMPILER em++)
 
-# Output files as index.js / index.wasm (HTML generated separately)
+# Output files as index.js / index.wasm
 set(CMAKE_EXECUTABLE_SUFFIX ".js")
 
-# Build flags
+# Emscripten build flags
 set(EM_FLAGS
     "-sUSE_WEBGL2=1"
     "-sMIN_WEBGL_VERSION=2"
@@ -16,13 +16,19 @@ set(EM_FLAGS
     "-sFULL_ES3=1"
 )
 
-# C++ source → index.js + index.wasm
+# Library
+add_library(Window STATIC
+    src/window.cpp
+)
+target_include_directories(Window PUBLIC include)
+
+# Executable
 add_executable(index main.cpp)
+
+target_link_libraries(index PRIVATE Window)
 target_link_options(index PRIVATE ${EM_FLAGS})
 
-# ---- HTML generation step ----
-
-# Copy index.html.in → build/index.html
+# HTML generation
 configure_file(
     ${CMAKE_SOURCE_DIR}/resources/index.html.in
     ${CMAKE_BINARY_DIR}/index.html
