@@ -43,8 +43,11 @@
 # Emscripten files
 emsdk/
 
-# build files
+# Build files
 build/
+
+# Distribution files
+dist/
 
 # VS Code
 .vscode/
