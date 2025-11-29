@@ -1,0 +1,60 @@
+# Run the commands below in the workspace directory to install Emscripten
+## Clone Emscripten
+``` shell
+git clone https://github.com/emscripten-core/emsdk.git
+```
+## Go to Emscripten directory
+``` shell
+cd emsdk
+```
+## Install Latest
+### Windows CMD
+``` shell
+emsdk install latest
+```
+### For every other shell
+``` shell
+./emsdk install latest
+```
+---------------------------
+# Run the commands below in the workspace folder to run with WebGL
+## Go to Emscripten directory
+``` shell
+cd emsdk
+```
+## Activate Latest
+### Windows CMD
+``` shell
+emsdk activate latest
+```
+### For every other shell
+``` shell
+./emsdk activate latest
+```
+## Load Environment
+### Windows CMD
+``` shell
+emsdk_env.bat
+```
+### Windows PowerShell
+``` shell
+emsdk_env.ps1
+```
+### Linux/MacOS
+``` shell
+emsdk_env.sh
+```
+## Come back to the workspace directory
+``` shell
+cd ..
+```
+## Generate build files
+``` shell
+cmake -B build -DBUILD_TARGET=web -DCMAKE_TOOLCHAIN_FILE=emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake
+```
+## Build Project
+``` shell
+cmake --build build
+```
+
+## You can now serve the index.html in build directory and view in WebGL compatible browser
