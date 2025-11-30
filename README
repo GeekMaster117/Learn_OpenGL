@@ -57,4 +57,5 @@ cmake -B build -DBUILD_TARGET=web -DCMAKE_TOOLCHAIN_FILE=emsdk/upstream/emscript
 cmake --build build
 ```
 
-## You can now serve the index.html in build directory and view in WebGL compatible browser
+## You can now serve the index.html in dist/web directory and view in WebGL compatible browser
+-----------------------
