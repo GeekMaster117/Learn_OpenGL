@@ -1,38 +1,28 @@
-#include <emscripten/html5.h>
+#ifndef WINDOW_HPP
+#define WINDOW_HPP
 
-#include <map>
-#include <utility>
 #include <string>
 
 class Window
 {
+    private:
+        static void (*resize_callback)(int width, int height);
+    
     public:
-        enum class WindowType
-        {
-            WebGL,
-            OpenGL
-        };
-
         enum class KeyEvent
         {
             KeyDown,
             KeyUp
         };
 
-    private:
-        EMSCRIPTEN_WEBGL_CONTEXT_HANDLE context;
-        Window::WindowType type;
+        virtual ~Window();
 
-        static bool canvas_resize_callback(int eventType, const EmscriptenUiEvent* uiEvent, void* userData);
+        static void set_resize_callback(void (*callback)(int width, int height));
+        static bool call_resize_callback(int width, int height);
 
-        std::map<std::pair<Window::KeyEvent, std::string>, void (*)()> keyevent_listeners;
-        static EM_BOOL keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
-        static EM_BOOL keyup_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
+        virtual void set_main_loop(void (*render_callback)());
 
-    public:
-        Window(Window::WindowType type);
-
-        void set_main_loop(void (*render_callback)());
-
-        void add_keyevent_listener(Window::KeyEvent event, const std::string& key, void (*callback)());
+        virtual void add_keyevent_callback(Window::KeyEvent event, const std::string& key, void (*callback)());
 };
+
+#endif

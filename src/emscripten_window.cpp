@@ -1,0 +1,66 @@
+#include "emscripten_window.hpp"
+
+#include <emscripten/emscripten.h>
+#include <emscripten/html5.h>
+
+#include <stdexcept>
+
+bool EmscriptenWindow::resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData)
+{
+    return Window::call_resize_callback(uiEvent -> windowInnerWidth, uiEvent -> windowInnerHeight);
+}
+
+bool EmscriptenWindow::keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData)
+{   
+    EmscriptenWindow* self = (EmscriptenWindow*)(userData);
+
+    if (self -> keyevent_callbacks.find(std::make_pair(Window::KeyEvent::KeyDown, std::string(keyEvent -> key))) != self -> keyevent_callbacks.end())
+    {
+        self -> keyevent_callbacks[std::make_pair(Window::KeyEvent::KeyDown, std::string(keyEvent -> key))]();
+    }
+
+    return EM_TRUE;
+}
+
+bool EmscriptenWindow::keyup_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData)
+{
+    EmscriptenWindow* self = (EmscriptenWindow*)(userData);
+
+    if (self -> keyevent_callbacks.find(std::make_pair(Window::KeyEvent::KeyUp, std::string(keyEvent -> key))) != self -> keyevent_callbacks.end())
+    {
+        self -> keyevent_callbacks[std::make_pair(Window::KeyEvent::KeyUp, std::string(keyEvent -> key))]();
+    }
+
+    return EM_TRUE;
+}
+
+EmscriptenWindow::EmscriptenWindow()
+{
+    EmscriptenWebGLContextAttributes attr;
+    emscripten_webgl_init_context_attributes(&attr);
+    attr.majorVersion = 2;
+    attr.minorVersion = 2;
+
+    this -> context = emscripten_webgl_create_context("#canvas", &attr);
+    if (this -> context <= 0)
+    {
+        throw std::runtime_error("Failed to create WebGL context.");
+    }
+
+    emscripten_set_keydown_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, this, EM_TRUE, EmscriptenWindow::keydown_handler);
+    emscripten_set_keyup_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, this, EM_TRUE, EmscriptenWindow::keyup_handler);
+
+    emscripten_webgl_make_context_current(this -> context);
+
+    emscripten_set_resize_callback("#canvas", NULL, EM_FALSE, EmscriptenWindow::resize_callback_wrapper);
+}
+
+void EmscriptenWindow::set_main_loop(void (*render_callback)())
+{
+    emscripten_set_main_loop(render_callback, 0, EM_TRUE);
+}
+
+void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, const std::string& key, void (*callback)())
+{
+    this -> keyevent_callbacks[std::make_pair(event, key)] = callback;
+}
