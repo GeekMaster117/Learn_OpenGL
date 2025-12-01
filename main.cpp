@@ -1,8 +1,10 @@
-#include <GLES2/gl2.h> // WebGL functions
-// #include <glad/glad.h> // OpenGL functions
+// #include <GLES2/gl2.h> // WebGL functions
+#include <glad.h> // OpenGL functions
 
 #include "include/window.hpp"
-#include "include/emscripten_window.hpp"
+
+// #include "include/emscripten_window.hpp" // Emscripten window
+#include "include/glfw_window.hpp" // GLFW window
 
 void render()
 {
@@ -30,13 +32,13 @@ void setBackgroundBlue()
 }
 
 int main() {
-    Window* window = new EmscriptenWindow();
-    Window::set_resize_callback(resize);
+    Window* window = new GLFWWindow(800, 600, "Learn OpenGL");
+    window -> set_resize_callback(resize);
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, "r", setBackgroundRed);
-    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, "g", setBackgroundGreen);
-    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, "b", setBackgroundBlue);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'R', setBackgroundRed);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'G', setBackgroundGreen);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'B', setBackgroundBlue);
 
     window -> set_main_loop(render);
 

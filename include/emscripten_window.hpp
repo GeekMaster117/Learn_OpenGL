@@ -5,7 +5,6 @@
 
 #include <map>
 #include <utility>
-#include <string>
 
 #include "window.hpp"
 
@@ -15,7 +14,7 @@ class EmscriptenWindow: public Window
         EMSCRIPTEN_WEBGL_CONTEXT_HANDLE context;
         static bool resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData);
 
-        std::map<std::pair<Window::KeyEvent, std::string>, void (*)()> keyevent_callbacks;
+        std::map<std::pair<Window::KeyEvent, char>, void (*)()> keyevent_callbacks;
         static bool keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
         static bool keyup_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
     public:
@@ -23,7 +22,7 @@ class EmscriptenWindow: public Window
 
         void set_main_loop(void (*render_callback)()) override;
 
-        void add_keyevent_callback(Window::KeyEvent event, const std::string& key, void (*callback)()) override;
+        void add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)()) override;
 };
 
 #endif

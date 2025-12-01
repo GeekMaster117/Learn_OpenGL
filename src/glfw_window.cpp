@@ -1,0 +1,92 @@
+#include "glfw_window.hpp"
+
+#include <iostream>
+#include <stdexcept>
+
+void GLFWWindow::resize_callback_wrapper(GLFWwindow* window, int width, int height)
+{   
+    GLFWWindow* self = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
+    self -> call_resize_callback(width, height);
+}
+
+void GLFWWindow::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
+{
+    Window::KeyEvent event_type;
+    if (action == GLFW_PRESS)
+        event_type = Window::KeyEvent::KeyDown;
+    else if (action == GLFW_RELEASE)
+        event_type = Window::KeyEvent::KeyUp;
+    else
+        return;
+
+    GLFWWindow* self = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
+
+    bool shiftPressed = mods & GLFW_MOD_SHIFT;
+    bool capsLockActive = mods & GLFW_MOD_CAPS_LOCK;
+    bool useUpperCase = shiftPressed ^ capsLockActive;
+
+    std::cout << "Key event: " << (useUpperCase ? key : tolower(key)) << " UpperCase: " << useUpperCase << " Action: " << (action == GLFW_PRESS ? "Pressed" : "Released") << std::endl;
+
+    std::pair<Window::KeyEvent, int> key_pair = std::make_pair(event_type, useUpperCase ? key : tolower(key));
+    if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
+    {
+        self -> keyevent_callbacks[key_pair]();
+    }
+}
+
+GLFWWindow::GLFWWindow(int width, int height, const char* title)
+{
+    if (!glfwInit())
+    {
+        std::cerr << "Failed to initialize GLFW" << std::endl;
+        throw std::runtime_error("GLFW Initialization Failed");
+    }
+
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
+    this -> window = glfwCreateWindow(width, height, title, NULL, NULL);
+    if (this -> window == NULL)
+    {
+        std::cerr << "Failed to create GLFW window" << std::endl;
+        glfwTerminate();
+        throw std::runtime_error("GLFW Window Creation Failed");
+    }
+    glfwMakeContextCurrent(this -> window);
+
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+    {
+        std::cerr << "Failed to initialize GLAD" << std::endl;
+        throw std::runtime_error("GLAD Initialization Failed");
+    }
+
+    glfwSetInputMode(this -> window, GLFW_LOCK_KEY_MODS, GLFW_TRUE);
+
+    glfwSetWindowUserPointer(this->window, this);
+    glfwSetFramebufferSizeCallback(this -> window, GLFWWindow::resize_callback_wrapper);
+
+    glfwSetKeyCallback(this -> window, GLFWWindow::key_callback);
+}
+
+GLFWWindow::~GLFWWindow()
+{
+    glfwTerminate();
+}
+
+void GLFWWindow::set_main_loop(void (*render_callback)())
+{
+    while (!glfwWindowShouldClose(this -> window))
+    {
+        render_callback();
+
+        glfwSwapBuffers(this -> window);
+        glfwPollEvents();
+    }
+}
+
+void GLFWWindow::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)())
+{
+    std::cout << "Registering key event callback for key: " << static_cast<int>(key) << std::endl;
+    this -> keyevent_callbacks[std::make_pair(event, static_cast<int>(key))] = callback;
+}

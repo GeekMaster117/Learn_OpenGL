@@ -26,11 +26,13 @@ if (BUILD_TARGET STREQUAL "web")
 
     target_link_libraries(EmscriptenWindow PRIVATE Window)
 else()
-    # Native window implementation can go here
-    target_include_directories(Window PUBLIC
+    add_library(GLFWWindow STATIC src/glfw_window.cpp)
+    target_include_directories(GLFWWindow PUBLIC
         include
         include/GLFW
     )
+
+    target_link_libraries(GLFWWindow PRIVATE Window)
 endif()
 
 # Executable
@@ -40,7 +42,7 @@ target_link_libraries(${APP_NAME} PRIVATE Window)
 if (BUILD_TARGET STREQUAL "web")
     target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)
 else()
-    # Native window implementation can go here
+    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow)
 endif()
 
 if (BUILD_TARGET STREQUAL "web")
@@ -96,4 +98,11 @@ else()
 
     target_link_libraries(${APP_NAME} PRIVATE glad glfw)
     target_include_directories(${APP_NAME} PRIVATE ${glad_SOURCE_DIR}/include)
+
+    set_target_properties(${APP_NAME} PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${NATIVE_OUTPUT_DIR}"
+        RUNTIME_OUTPUT_DIRECTORY_RELEASE "${NATIVE_OUTPUT_DIR}"
+        RUNTIME_OUTPUT_DIRECTORY_DEBUG "${NATIVE_OUTPUT_DIR}"
+        OUTPUT_NAME "${APP_NAME}"
+    )
 endif()

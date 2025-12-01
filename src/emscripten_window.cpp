@@ -7,16 +7,18 @@
 
 bool EmscriptenWindow::resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData)
 {
-    return Window::call_resize_callback(uiEvent -> windowInnerWidth, uiEvent -> windowInnerHeight);
+    EmscriptenWindow* self = (EmscriptenWindow*)(userData);
+    return self -> call_resize_callback(uiEvent -> windowInnerWidth, uiEvent -> windowInnerHeight);
 }
 
 bool EmscriptenWindow::keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData)
 {   
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    if (self -> keyevent_callbacks.find(std::make_pair(Window::KeyEvent::KeyDown, std::string(keyEvent -> key))) != self -> keyevent_callbacks.end())
+    std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyDown, static_cast<char>(keyEvent -> key[0]));
+    if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
-        self -> keyevent_callbacks[std::make_pair(Window::KeyEvent::KeyDown, std::string(keyEvent -> key))]();
+        self -> keyevent_callbacks[key_pair]();
     }
 
     return EM_TRUE;
@@ -26,9 +28,10 @@ bool EmscriptenWindow::keyup_handler(int eventType, const EmscriptenKeyboardEven
 {
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    if (self -> keyevent_callbacks.find(std::make_pair(Window::KeyEvent::KeyUp, std::string(keyEvent -> key))) != self -> keyevent_callbacks.end())
+    std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyUp, static_cast<char>(keyEvent -> key[0]));
+    if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
-        self -> keyevent_callbacks[std::make_pair(Window::KeyEvent::KeyUp, std::string(keyEvent -> key))]();
+        self -> keyevent_callbacks[key_pair]();
     }
 
     return EM_TRUE;
@@ -60,7 +63,7 @@ void EmscriptenWindow::set_main_loop(void (*render_callback)())
     emscripten_set_main_loop(render_callback, 0, EM_TRUE);
 }
 
-void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, const std::string& key, void (*callback)())
+void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)())
 {
     this -> keyevent_callbacks[std::make_pair(event, key)] = callback;
 }
