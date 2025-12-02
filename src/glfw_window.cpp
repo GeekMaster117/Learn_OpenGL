@@ -25,8 +25,6 @@ void GLFWWindow::key_callback(GLFWwindow* window, int key, int scancode, int act
     bool capsLockActive = mods & GLFW_MOD_CAPS_LOCK;
     bool useUpperCase = shiftPressed ^ capsLockActive;
 
-    std::cout << "Key event: " << (useUpperCase ? key : tolower(key)) << " UpperCase: " << useUpperCase << " Action: " << (action == GLFW_PRESS ? "Pressed" : "Released") << std::endl;
-
     std::pair<Window::KeyEvent, int> key_pair = std::make_pair(event_type, useUpperCase ? key : tolower(key));
     if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
