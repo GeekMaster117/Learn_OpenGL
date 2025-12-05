@@ -32,6 +32,9 @@ else()
         include/GLFW
     )
 
+    add_library(OpenGL STATIC src/open_gl.cpp)
+    target_include_directories(OpenGL PUBLIC include)
+
     target_link_libraries(GLFWWindow PRIVATE Window)
 endif()
 
@@ -42,11 +45,12 @@ target_link_libraries(${APP_NAME} PRIVATE Window)
 if (BUILD_TARGET STREQUAL "web")
     target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)
 else()
-    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow)
+    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow OpenGL)
 endif()
 
 if (BUILD_TARGET STREQUAL "web")
     set(EM_FLAGS
+        -o3
         -sUSE_WEBGL2=1
         -sMIN_WEBGL_VERSION=2
         -sMAX_WEBGL_VERSION=2
@@ -73,6 +77,10 @@ if (BUILD_TARGET STREQUAL "web")
         @ONLY
     )
 else()
+    set(NATIVE_FLAGS
+        -o3
+    )
+
     set(NATIVE_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/dist/native")
     file(MAKE_DIRECTORY ${NATIVE_OUTPUT_DIR})
 
@@ -95,6 +103,8 @@ else()
         GIT_TAG latest
     )
     FetchContent_MakeAvailable(glfw)
+
+    target_link_options(${APP_NAME} PRIVATE ${NATIVE_FLAGS})
 
     target_link_libraries(${APP_NAME} PRIVATE glad glfw)
     target_include_directories(${APP_NAME} PRIVATE ${glad_SOURCE_DIR}/include)
