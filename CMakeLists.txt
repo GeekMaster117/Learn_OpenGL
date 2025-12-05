@@ -17,25 +17,21 @@ else()
 endif()
 
 # Library
-add_library(Window STATIC src/window.cpp)
+add_library(Window STATIC src/window/window.cpp)
 target_include_directories(Window PUBLIC include)
 
 if (BUILD_TARGET STREQUAL "web")
-    add_library(EmscriptenWindow STATIC src/emscripten_window.cpp)
+    add_library(EmscriptenWindow STATIC src/window/backends/emscripten_window.cpp)
     target_include_directories(EmscriptenWindow PUBLIC include)
 
     target_link_libraries(EmscriptenWindow PRIVATE Window)
 else()
-    add_library(GLFWWindow STATIC src/glfw_window.cpp)
-    target_include_directories(GLFWWindow PUBLIC
-        include
-        include/GLFW
-    )
-
-    add_library(OpenGL STATIC src/open_gl.cpp)
-    target_include_directories(OpenGL PUBLIC include)
-
+    add_library(GLFWWindow STATIC src/window/backends/glfw_window.cpp)
+    target_include_directories(GLFWWindow PUBLIC include)
     target_link_libraries(GLFWWindow PRIVATE Window)
+
+    add_library(OpenGL STATIC src/renderer/backends/opengl_renderer.cpp)
+    target_include_directories(OpenGL PUBLIC include)
 endif()
 
 # Executable

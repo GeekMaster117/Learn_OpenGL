@@ -1,9 +1,16 @@
-#include "emscripten_window.hpp"
+#include "window/backends/emscripten_window.hpp"
 
 #include <emscripten/emscripten.h>
 #include <emscripten/html5.h>
 
 #include <stdexcept>
+
+void EmscriptenWindow::render_callback_wrapper(void* userData)
+{
+    EmscriptenWindow* self = (EmscriptenWindow*)(userData);
+
+    self -> call_render_callback();
+}
 
 bool EmscriptenWindow::resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData)
 {
@@ -58,9 +65,17 @@ EmscriptenWindow::EmscriptenWindow()
     emscripten_set_resize_callback("#canvas", NULL, EM_FALSE, EmscriptenWindow::resize_callback_wrapper);
 }
 
-void EmscriptenWindow::set_main_loop(void (*render_callback)())
+double EmscriptenWindow::get_delta_time()
 {
-    emscripten_set_main_loop(render_callback, 0, EM_TRUE);
+    double current_time = emscripten_get_now();
+    double delta_time = current_time - this -> last_frame_time;
+    this -> last_frame_time = current_time;
+    return delta_time;
+}
+
+void EmscriptenWindow::set_main_loop()
+{
+    emscripten_set_main_loop_arg(EmscriptenWindow::render_callback_wrapper, this, 0, EM_TRUE);
 }
 
 void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)())

@@ -1,4 +1,4 @@
-#include "glfw_window.hpp"
+#include "window/backends/glfw_window.hpp"
 
 #include <iostream>
 #include <stdexcept>
@@ -72,11 +72,19 @@ GLFWWindow::~GLFWWindow()
     glfwTerminate();
 }
 
-void GLFWWindow::set_main_loop(void (*render_callback)())
+double GLFWWindow::get_delta_time()
+{
+    double current_time = glfwGetTime();
+    double delta_time = current_time - this -> last_frame_time;
+    this -> last_frame_time = current_time;
+    return delta_time;
+}
+
+void GLFWWindow::set_main_loop()
 {
     while (!glfwWindowShouldClose(this -> window))
     {
-        render_callback();
+        this -> call_render_callback();
 
         glfwSwapBuffers(this -> window);
         glfwPollEvents();

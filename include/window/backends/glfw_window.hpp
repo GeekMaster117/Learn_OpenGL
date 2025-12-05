@@ -7,7 +7,7 @@
 #include <map>
 #include <utility>
 
-#include "window.hpp"
+#include "window/window.hpp"
 
 class GLFWWindow: public Window
 {
@@ -17,11 +17,15 @@ class GLFWWindow: public Window
 
         std::map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;
         static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
+
+        double last_frame_time = 0.0f;
     public:
         GLFWWindow(int width, int height, const char* title);
         ~GLFWWindow();
 
-        void set_main_loop(void (*render_callback)()) override;
+        double get_delta_time() override;
+
+        void set_main_loop() override;
 
         void add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)()) override;
 };
