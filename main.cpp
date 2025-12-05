@@ -1,6 +1,3 @@
-// #include <GLES2/gl2.h> // WebGL functions
-#include <glad/glad.h> // OpenGL functions
-
 #include "include/window.hpp"
 
 // #include "include/emscripten_window.hpp" // Emscripten window
