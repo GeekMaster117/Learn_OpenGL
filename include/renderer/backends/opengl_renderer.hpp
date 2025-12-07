@@ -19,7 +19,7 @@ int getShaderGLEnum(ShaderType type);
 int getBufferUsageGLEnum(BufferUsage usage);
 
 unsigned int createBufferObject();
-unsigned int createAttributeObject();
+unsigned int createVertexArrayObject();
 
 void bindVertices(unsigned int bufferObject, float* vertices, size_t size, BufferUsage usage);
 void bindVertexAttributes(unsigned int bufferObject, int index, int size, int type, int stride);
@@ -29,6 +29,7 @@ void deleteShader(unsigned int shader);
 
 unsigned int createShaderProgram(unsigned int shaders[], int count);
 void useShaderProgram(unsigned int program);
+void updateShaderVariable(unsigned int program, const char* variableName, float r, float g, float b, float a);
 
 void drawVertices();
 

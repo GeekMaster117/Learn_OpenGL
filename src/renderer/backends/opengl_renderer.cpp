@@ -42,7 +42,7 @@ unsigned int createBufferObject() {
     return bufferObject;
 }
 
-unsigned int createAttributeObject() {
+unsigned int createVertexArrayObject() {
     unsigned int vao;
     glGenVertexArrays(1, &vao);
     return vao;
@@ -53,8 +53,8 @@ void bindVertices(unsigned int bufferObject, float* vertices, size_t size, Buffe
     glBufferData(GL_ARRAY_BUFFER, size, vertices, getBufferUsageGLEnum(usage));
 }
 
-void bindVertexAttributes(unsigned int vertexObject, int index, int size, int type, int stride) {
-    glBindVertexArray(vertexObject);
+void bindVertexAttributes(unsigned int vertexArrayObject, int index, int size, int type, int stride) {
+    glBindVertexArray(vertexArrayObject);
     glVertexAttribPointer(index, size, type, GL_FALSE, stride, (void*)0);
     glEnableVertexAttribArray(index);
 }
@@ -84,6 +84,12 @@ unsigned int createShaderProgram(unsigned int* shaders, int count) {
 
 void useShaderProgram(unsigned int program) {
     glUseProgram(program);
+}
+
+void updateShaderVariable(unsigned int program, const char* variableName, float r, float g, float b, float a)
+{
+    int variableNameLocation = glGetUniformLocation(program, variableName);
+    glUniform4f(variableNameLocation, r, g, b, a);
 }
 
 void drawVertices() {

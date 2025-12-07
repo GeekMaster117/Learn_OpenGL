@@ -6,6 +6,8 @@
 #include "renderer/renderer.hpp"
 #include "renderer/backends/opengl_renderer.hpp"
 
+#include <cmath>
+
 const char* vertexShaderSource = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
     "void main()\n"
@@ -15,34 +17,54 @@ const char* vertexShaderSource = "#version 330 core\n"
 ;
 
 const char* fragmentShaderSource = "#version 330 core\n"
+    "uniform vec4 dynamicColor;\n"
     "out vec4 FragColor;\n"
     "void main()\n"
     "{\n"
-    "   FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+    "   FragColor = dynamicColor;\n"
     "}\0"
 ;
 
 Window* window;
 
-float y = -0.5f;
-float speed = 0.1f;
+float pos = 0.5f;
+float posSpeed = 0.1f;
+float neg = -0.5f;
+float negSpeed = 0.1f;
+float green = 0.5f;
+float greenSpeed = 0.1f;
 
 float vertices[] = {
-    -0.5f, y, 0.0f,
-    0.5f, -0.5f, 0.0f,
-    0.0f,  0.5f, 0.0f
+    neg, neg, 0.0f,
+    pos, neg, 0.0f,
+    0.0f, pos, 0.0f
 };
 
 unsigned int VBO;
+unsigned int shaderProgram;
 
 void render()
-{
-    y += speed * window -> get_delta_time();
-    if (y >= -0.3 || y <= -0.8)
-        speed = -speed;
+{   
+    double deltaTime = window -> get_delta_time();
 
-    vertices[1] = y;
+    pos += posSpeed * deltaTime;
+    if (pos <= 0.3 || pos >= 0.8)
+        posSpeed = -posSpeed;
+    neg += negSpeed * deltaTime;
+    if (neg <= -0.8 || neg >= -0.3)
+        negSpeed = -negSpeed;
+    green += greenSpeed * deltaTime;
+    if (green <= 0.1 || green >= 0.9)
+        greenSpeed = -greenSpeed;
+
+    vertices[3] = pos;
+    vertices[7] = pos;
+    vertices[0] = neg;
+    vertices[1] = neg;
+    vertices[4] = neg;
     bindVertices(VBO, vertices, sizeof(vertices), BufferUsage::DYNAMIC_DRAW);
+
+    updateShaderVariable(shaderProgram, "dynamicColor", 0.0f, green, 0.0f, 1.0f);
 
     clearWindow(0.0f, 0.0f, 0.0f, 1.0f);
     drawVertices();
@@ -61,7 +83,7 @@ int main() {
     VBO = createBufferObject();
     bindVertices(VBO, vertices, sizeof(vertices), BufferUsage::DYNAMIC_DRAW);
 
-    unsigned int VAO = createAttributeObject();
+    unsigned int VAO = createVertexArrayObject();
     bindVertexAttributes(VAO, 0, 3, GL_FLOAT, 3 * sizeof(float));
 
     unsigned int shaders[] = {
@@ -69,7 +91,7 @@ int main() {
         compileShader(fragmentShaderSource, ShaderType::FRAGMENT_SHADER)
     };
 
-    unsigned int shaderProgram = createShaderProgram(shaders, 2);
+    shaderProgram = createShaderProgram(shaders, 2);
 
     deleteShader(shaders[0]);
     deleteShader(shaders[1]);
