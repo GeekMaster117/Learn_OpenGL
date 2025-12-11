@@ -31,7 +31,7 @@ bool Window::call_resize_callback(int width, int height)
     return true;
 }
 
-double Window::get_delta_time() {}
+double Window::get_delta_time() {return 0.0;}
 
 void Window::set_main_loop() {}
 
