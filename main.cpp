@@ -5,6 +5,7 @@
 
 #include "renderer/renderer.hpp"
 #include "renderer/backends/opengl_renderer.hpp"
+#include "renderer/backend_services/vertex_array_attribute_manager.hpp"
 
 #include <cmath>
 
@@ -84,7 +85,10 @@ int main() {
     bindVertices(VBO, vertices, sizeof(vertices), BufferUsage::DYNAMIC_DRAW);
 
     unsigned int VAO = createVertexArrayObject();
-    bindVertexAttributes(VAO, 0, 3, GL_FLOAT, 3 * sizeof(float));
+    VertexArrayAttributeManager* manager = createVertexArrayAttributeManager();
+
+    addVertexArrayAttribute(manager, 0, 3, GL_FLOAT, false);
+    bindVertexArrayAttributes(VAO, manager);
 
     unsigned int shaders[] = {
         compileShader(vertexShaderSource, ShaderType::VERTEX_SHADER),

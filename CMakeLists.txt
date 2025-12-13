@@ -3,7 +3,6 @@ project(Learn)
 
 include(FetchContent)
 
-# Move compiler selection BEFORE project()
 set(BUILD_TARGET "native" CACHE STRING "Build target: native or web")
 set_property(CACHE BUILD_TARGET PROPERTY STRINGS native web)
 
@@ -30,8 +29,11 @@ else()
     target_include_directories(GLFWWindow PUBLIC include)
     target_link_libraries(GLFWWindow PRIVATE Window)
 
-    add_library(OpenGL STATIC src/renderer/backends/opengl_renderer.cpp)
-    target_include_directories(OpenGL PUBLIC include)
+    add_library(OpenGLRenderer STATIC src/renderer/backends/opengl_renderer.cpp)
+    target_include_directories(OpenGLRenderer PUBLIC include)
+
+    add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
+    target_include_directories(VertexArrayAttributeManager PUBLIC include)
 endif()
 
 # Executable
@@ -41,7 +43,7 @@ target_link_libraries(${APP_NAME} PRIVATE Window)
 if (BUILD_TARGET STREQUAL "web")
     target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)
 else()
-    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow OpenGL)
+    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow OpenGLRenderer VertexArrayAttributeManager)
 endif()
 
 if (BUILD_TARGET STREQUAL "web")

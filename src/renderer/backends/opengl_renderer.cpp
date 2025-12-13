@@ -1,5 +1,6 @@
 #include "renderer/renderer.hpp"
 #include "renderer/backends/opengl_renderer.hpp"
+#include "renderer/backend_services/vertex_array_attribute_manager.hpp"
 
 #include <glad/glad.h>
 
@@ -48,15 +49,28 @@ unsigned int createVertexArrayObject() {
     return vao;
 }
 
+VertexArrayAttributeManager* createVertexArrayAttributeManager() {
+    return new VertexArrayAttributeManager();
+}
+
+void addVertexArrayAttribute(VertexArrayAttributeManager* manager, int index, size_t size, GLenum type, bool normalised) {
+    VertexArrayAttributeManager::VertexArrayAttribute attribute = {
+        index,
+        size,
+        type,
+        static_cast<GLboolean>(normalised)
+    };
+
+    manager -> upsertVertexArrayAttributes(&attribute, 1);
+}
+
 void bindVertices(unsigned int bufferObject, float* vertices, size_t size, BufferUsage usage) {
     glBindBuffer(GL_ARRAY_BUFFER, bufferObject);
     glBufferData(GL_ARRAY_BUFFER, size, vertices, getBufferUsageGLEnum(usage));
 }
 
-void bindVertexAttributes(unsigned int vertexArrayObject, int index, int size, int type, int stride) {
-    glBindVertexArray(vertexArrayObject);
-    glVertexAttribPointer(index, size, type, GL_FALSE, stride, (void*)0);
-    glEnableVertexAttribArray(index);
+void bindVertexArrayAttributes(unsigned int VAO, VertexArrayAttributeManager* manager) {
+    manager -> bindAttributes(VAO);
 }
 
 unsigned int compileShader(const char* source, ShaderType type) {

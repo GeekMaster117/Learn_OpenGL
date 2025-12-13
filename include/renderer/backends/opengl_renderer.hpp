@@ -2,8 +2,9 @@
 #define OPENGL_RENDERER_HPP
 
 #include "renderer/renderer.hpp"
+#include "renderer/backend_services/vertex_array_attribute_manager.hpp"
 
-#include <cstddef>
+#include <stddef.h>
 
 enum class ShaderType {
 VERTEX_SHADER,
@@ -19,10 +20,13 @@ int getShaderGLEnum(ShaderType type);
 int getBufferUsageGLEnum(BufferUsage usage);
 
 unsigned int createBufferObject();
+
 unsigned int createVertexArrayObject();
+VertexArrayAttributeManager* createVertexArrayAttributeManager();
+void addVertexArrayAttribute(VertexArrayAttributeManager* manager, int index, size_t size, GLenum type, bool normalised);
 
 void bindVertices(unsigned int bufferObject, float* vertices, size_t size, BufferUsage usage);
-void bindVertexAttributes(unsigned int bufferObject, int index, int size, int type, int stride);
+void bindVertexArrayAttributes(unsigned int VAO, VertexArrayAttributeManager* manager);
 
 unsigned int compileShader(const char* source, ShaderType type);
 void deleteShader(unsigned int shader);
