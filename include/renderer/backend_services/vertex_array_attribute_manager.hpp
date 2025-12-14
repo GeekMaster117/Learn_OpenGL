@@ -2,7 +2,8 @@
 #define VERTEX_ARRAY_ATTRIBUTE_MANAGER_HPP
 
 #include <stddef.h>
-#include <unordered_set>
+#include <vector>
+#include <unordered_map>
 
 #include <glad/glad.h>
 
@@ -14,21 +15,11 @@ class VertexArrayAttributeManager {
             size_t size;
             GLenum type;
             GLboolean normalised;
-
-            bool operator==(const VertexArrayAttribute& other) const
-            {
-                return index == other.index;
-            }
         };
 
     private:
-        struct VertexArrayAttributeHash {
-            std::size_t operator()(const VertexArrayAttribute& attr) const {
-                return std::hash<int>()(attr.index);
-            }
-        };
-
-        std::unordered_set<VertexArrayAttribute, VertexArrayAttributeHash> attributes;
+        std::unordered_map<int, size_t> indexVectorMap;
+        std::vector<VertexArrayAttribute> attributes;
         size_t stride = 0;
 
         static size_t sizeofGL(GLenum type);
