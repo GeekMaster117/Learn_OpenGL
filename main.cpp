@@ -5,7 +5,6 @@
 
 #include "renderer/renderer.hpp"
 #include "renderer/backends/opengl_renderer.hpp"
-#include "renderer/backend_services/vertex_array_attribute_manager.hpp"
 
 #include <cmath>
 
@@ -29,22 +28,17 @@ const char* fragmentShaderSource = "#version 330 core\n"
     "}\0"
 ;
 
-Window* window;
-
 float vertices[] = {
     // positions         // colors
      0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // bottom right
     -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // bottom left
      0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
-}; 
-
-unsigned int VBO;
-unsigned int shaderProgram;
+};
 
 void render()
 {   
     clearWindow(0.0f, 0.0f, 0.0f, 1.0f);
-    drawVertices();
+    OpenGLRenderer::drawVertices();
 }
 
 void resize(int width, int height)
@@ -53,31 +47,32 @@ void resize(int width, int height)
 }
 
 int main() {
-    window = new GLFWWindow(800, 600, "Learn OpenGL");
+    Window* window = new GLFWWindow(800, 600, "Learn OpenGL");
     window -> set_resize_callback(resize);
     window -> set_render_callback(render);
 
-    VBO = createBufferObject();
-    bindVertices(VBO, vertices, sizeof(vertices), BufferUsage::DYNAMIC_DRAW);
+    OpenGLRenderer* renderer = new OpenGLRenderer();
 
-    unsigned int VAO = createVertexArrayObject();
-    VertexArrayAttributeManager* manager = createVertexArrayAttributeManager();
+    unsigned int VBO = OpenGLRenderer::createBufferObject();
+    OpenGLRenderer::bindVertices(VBO, vertices, sizeof(vertices), OpenGLRenderer::BufferUsage::DYNAMIC_DRAW);
 
-    addVertexArrayAttribute(manager, 0, 3, GL_FLOAT, false);
-    addVertexArrayAttribute(manager, 1, 3, GL_FLOAT, false);
-    bindVertexArrayAttributes(VAO, manager);
+    unsigned int VAO = renderer -> createVertexArrayObject();
+
+    renderer -> addVertexArrayAttribute(VAO, 0, 3, GL_FLOAT, false);
+    renderer -> addVertexArrayAttribute(VAO, 1, 3, GL_FLOAT, false);
+    renderer -> bindVertexArrayAttributes(VAO);
 
     unsigned int shaders[] = {
-        compileShader(vertexShaderSource, ShaderType::VERTEX_SHADER),
-        compileShader(fragmentShaderSource, ShaderType::FRAGMENT_SHADER)
+        OpenGLRenderer::compileShader(vertexShaderSource, OpenGLRenderer::ShaderType::VERTEX_SHADER),
+        OpenGLRenderer::compileShader(fragmentShaderSource, OpenGLRenderer::ShaderType::FRAGMENT_SHADER)
     };
 
-    shaderProgram = createShaderProgram(shaders, 2);
+    unsigned int shaderProgram = OpenGLRenderer::createShaderProgram(shaders, 2);
 
-    deleteShader(shaders[0]);
-    deleteShader(shaders[1]);
+    OpenGLRenderer::deleteShader(shaders[0]);
+    OpenGLRenderer::deleteShader(shaders[1]);
 
-    useShaderProgram(shaderProgram);
+    OpenGLRenderer::useShaderProgram(shaderProgram);
 
     window -> set_main_loop();
 
