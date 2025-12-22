@@ -1,5 +1,6 @@
 #include "renderer/backend_services/vertex_array_attribute_manager.hpp"
 
+#include <string>
 #include <stdexcept>
 #include <unordered_set>
 
@@ -23,7 +24,7 @@ size_t VertexArrayAttributeManager::sizeofGL(GLenum type) {
         case GL_UNSIGNED_BYTE:
             return sizeof(unsigned char);
         default:
-            throw std::invalid_argument("Unsupported OpenGL Type: " + std::to_string(type));
+            throw std::invalid_argument("Unsupported OpenGL Type: " + std::string(std::to_string(type)));
     }
 }
 
@@ -66,7 +67,7 @@ void VertexArrayAttributeManager::bindAttributes(unsigned int VAO)
     size_t currentOffset = 0;
     for (const auto& attribute : attributes)
     {
-        glVertexAttribPointer(attribute.index, attribute.size, attribute.type, attribute.normalised, this -> stride, (void*)currentOffset);
+        glVertexAttribPointer(attribute.index, static_cast<GLint>(attribute.size), attribute.type, attribute.normalised, static_cast<GLsizei>(this -> stride), (void*)currentOffset);
         glEnableVertexAttribArray(attribute.index);
 
         currentOffset += attribute.size * sizeofGL(attribute.type);
