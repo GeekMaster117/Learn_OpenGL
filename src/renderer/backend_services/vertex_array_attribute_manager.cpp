@@ -40,10 +40,12 @@ void VertexArrayAttributeManager::upsertVertexArrayAttributes(VertexArrayAttribu
     {
         const VertexArrayAttribute& attribute = attributes[idx];
 
-        auto it = this -> attributes.find(attribute);
-        if (it != this -> attributes.end()) 
+        auto it = this -> indexVectorMap.find(attribute.index);
+        if (it != this -> indexVectorMap.end()) 
         {
-            VertexArrayAttribute& existingAttribute = const_cast<VertexArrayAttribute&>(*it);
+            size_t vectorIndex = it -> second;
+
+            VertexArrayAttribute& existingAttribute = this -> attributes[vectorIndex];
             this -> stride -= existingAttribute.size * sizeofGL(existingAttribute.type);
 
             existingAttribute.size = attribute.size;
@@ -51,7 +53,7 @@ void VertexArrayAttributeManager::upsertVertexArrayAttributes(VertexArrayAttribu
             existingAttribute.normalised = attribute.normalised;
         }
         else
-            this -> attributes.insert(attribute);
+            this -> attributes.push_back(attribute);
 
         this -> stride += attribute.size * sizeofGL(attribute.type);
     }

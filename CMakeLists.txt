@@ -2,7 +2,6 @@ cmake_minimum_required(VERSION 3.10...3.27)
 project(Learn)
 
 include(FetchContent)
-find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 set(BUILD_TARGET "native" CACHE STRING "Build target: native or web")
 set_property(CACHE BUILD_TARGET PROPERTY STRINGS native web)
@@ -41,13 +40,13 @@ else()
     target_include_directories(GLFWWindow PUBLIC include)
     target_link_libraries(GLFWWindow PRIVATE Window glad glfw)
 
-    add_library(OpenGLRenderer STATIC src/renderer/backends/opengl_renderer.cpp)
-    target_include_directories(OpenGLRenderer PUBLIC include)
-    target_link_libraries(OpenGLRenderer PRIVATE glad)
-
     add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
     target_include_directories(VertexArrayAttributeManager PUBLIC include)
     target_link_libraries(VertexArrayAttributeManager PRIVATE glad)
+
+    add_library(OpenGLRenderer STATIC src/renderer/backends/opengl_renderer.cpp)
+    target_include_directories(OpenGLRenderer PUBLIC include)
+    target_link_libraries(OpenGLRenderer PRIVATE VertexArrayAttributeManager)
 endif()
 
 # Executable
@@ -57,7 +56,7 @@ target_link_libraries(${APP_NAME} PRIVATE Window)
 if (BUILD_TARGET STREQUAL "web")
     target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)
 else()
-    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow OpenGLRenderer VertexArrayAttributeManager)
+    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow OpenGLRenderer)
 endif()
 
 if (BUILD_TARGET STREQUAL "web")
