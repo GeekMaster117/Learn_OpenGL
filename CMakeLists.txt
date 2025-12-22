@@ -1,7 +1,8 @@
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 3.10...3.27)
 project(Learn)
 
 include(FetchContent)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 set(BUILD_TARGET "native" CACHE STRING "Build target: native or web")
 set_property(CACHE BUILD_TARGET PROPERTY STRINGS native web)
@@ -25,15 +26,28 @@ if (BUILD_TARGET STREQUAL "web")
 
     target_link_libraries(EmscriptenWindow PRIVATE Window)
 else()
+    # GLFW
+    FetchContent_Declare(
+        glfw
+        GIT_REPOSITORY https://github.com/glfw/glfw.git
+        GIT_TAG latest
+    )
+    FetchContent_MakeAvailable(glfw)
+
+    add_library(glad STATIC src/glad/glad.c)
+    target_include_directories(glad PUBLIC include)
+
     add_library(GLFWWindow STATIC src/window/backends/glfw_window.cpp)
     target_include_directories(GLFWWindow PUBLIC include)
-    target_link_libraries(GLFWWindow PRIVATE Window)
+    target_link_libraries(GLFWWindow PRIVATE Window glad glfw)
 
     add_library(OpenGLRenderer STATIC src/renderer/backends/opengl_renderer.cpp)
     target_include_directories(OpenGLRenderer PUBLIC include)
+    target_link_libraries(OpenGLRenderer PRIVATE glad)
 
     add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
     target_include_directories(VertexArrayAttributeManager PUBLIC include)
+    target_link_libraries(VertexArrayAttributeManager PRIVATE glad)
 endif()
 
 # Executable
@@ -48,7 +62,6 @@ endif()
 
 if (BUILD_TARGET STREQUAL "web")
     set(EM_FLAGS
-        -o3
         -sUSE_WEBGL2=1
         -sMIN_WEBGL_VERSION=2
         -sMAX_WEBGL_VERSION=2
@@ -60,7 +73,7 @@ if (BUILD_TARGET STREQUAL "web")
     set(EM_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/dist/web")
     file(MAKE_DIRECTORY ${EM_OUTPUT_DIR})
 
-    target_link_options(${APP_NAME} PRIVATE ${EM_FLAGS})
+    target_compile_options(${APP_NAME} PRIVATE ${EM_FLAGS})
 
     set_target_properties(${APP_NAME} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${EM_OUTPUT_DIR}"
@@ -75,37 +88,8 @@ if (BUILD_TARGET STREQUAL "web")
         @ONLY
     )
 else()
-    set(NATIVE_FLAGS
-        -o3
-    )
-
     set(NATIVE_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/dist/native")
     file(MAKE_DIRECTORY ${NATIVE_OUTPUT_DIR})
-
-    # GLAD
-    set(GLAD_PROFILE "core")
-    set(GLAD_API "gl=3.3")
-    set(GLAD_GENERATOR "c")
-
-    FetchContent_Declare(
-        glad
-        GIT_REPOSITORY https://github.com/Dav1dde/glad.git
-        GIT_TAG master
-    )
-    FetchContent_MakeAvailable(glad)
-
-    # GLFW
-    FetchContent_Declare(
-        glfw
-        GIT_REPOSITORY https://github.com/glfw/glfw.git
-        GIT_TAG latest
-    )
-    FetchContent_MakeAvailable(glfw)
-
-    target_link_options(${APP_NAME} PRIVATE ${NATIVE_FLAGS})
-
-    target_link_libraries(${APP_NAME} PRIVATE glad glfw)
-    target_include_directories(${APP_NAME} PRIVATE ${glad_SOURCE_DIR}/include)
 
     set_target_properties(${APP_NAME} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${NATIVE_OUTPUT_DIR}"
