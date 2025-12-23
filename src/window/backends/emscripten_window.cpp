@@ -6,6 +6,12 @@ void EmscriptenWindow::render_callback_wrapper(void* userData)
 {
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
+    if (self -> stopLoopFlag)
+    {
+        emscripten_cancel_main_loop();
+        self -> stopLoopFlag = false;
+    }
+
     self -> call_render_callback();
 }
 

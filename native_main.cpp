@@ -35,6 +35,8 @@ float vertices[] = {
      0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
 };
 
+Window* window;
+
 void render()
 {   
     clearWindow(0.0f, 0.0f, 0.0f, 1.0f);
@@ -46,8 +48,13 @@ void resize(int width, int height)
     setViewport(0, 0, width, height);
 }
 
+void stopLoop()
+{
+    window -> stopLoop();
+}
+
 int main() {
-    Window* window = new GLFWWindow(800, 600, "Learn OpenGL");
+    window = new GLFWWindow(800, 600, "Learn OpenGL");
     window -> set_resize_callback(resize);
     window -> set_render_callback(render);
 
@@ -74,7 +81,12 @@ int main() {
 
     OpenGLRenderer::useShaderProgram(shaderProgram);
 
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'q', stopLoop);
+
     window -> set_main_loop();
+
+    window -> closeWindow();
+    GLFWWindow::terminate();
 
     return 0;
 }

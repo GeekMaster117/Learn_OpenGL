@@ -19,9 +19,12 @@ class GLFWWindow: public Window
         static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
 
         double last_frame_time = 0.0f;
+
     public:
         GLFWWindow(int width, int height, const char* title);
-        ~GLFWWindow();
+        void closeWindow();
+
+        static void terminate();
 
         double get_delta_time() override;
 

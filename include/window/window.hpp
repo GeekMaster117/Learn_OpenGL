@@ -8,6 +8,13 @@ class Window
     private:
         void (*resize_callback)(int width, int height);
         void (*render_callback)();
+
+    protected:
+        void call_render_callback();
+
+        bool call_resize_callback(int width, int height);
+
+        bool stopLoopFlag = false;
     
     public:
         enum class KeyEvent
@@ -19,14 +26,13 @@ class Window
         Window();
 
         void set_render_callback(void (*callback)());
-        void call_render_callback();
 
         void set_resize_callback(void (*callback)(int width, int height));
-        bool call_resize_callback(int width, int height);
 
         virtual double get_delta_time();
 
         virtual void set_main_loop();
+        void stopLoop();
 
         virtual void add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)());
 };

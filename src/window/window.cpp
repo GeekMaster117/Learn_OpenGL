@@ -35,4 +35,9 @@ double Window::get_delta_time() {return 0.0;}
 
 void Window::set_main_loop() {}
 
+void Window::stopLoop()
+{
+    this -> stopLoopFlag = true;
+}
+
 void Window::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)()) {}

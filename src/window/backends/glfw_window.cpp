@@ -67,9 +67,14 @@ GLFWWindow::GLFWWindow(int width, int height, const char* title)
     glfwSetKeyCallback(this -> window, GLFWWindow::key_callback);
 }
 
-GLFWWindow::~GLFWWindow()
+void GLFWWindow::terminate()
 {
     glfwTerminate();
+}
+
+void GLFWWindow::closeWindow()
+{
+    glfwSetWindowShouldClose(this -> window, GLFW_TRUE);
 }
 
 double GLFWWindow::get_delta_time()
@@ -82,17 +87,18 @@ double GLFWWindow::get_delta_time()
 
 void GLFWWindow::set_main_loop()
 {
-    while (!glfwWindowShouldClose(this -> window))
+    while (!this -> stopLoopFlag)
     {
         this -> call_render_callback();
 
         glfwSwapBuffers(this -> window);
         glfwPollEvents();
     }
+
+    this -> stopLoopFlag = false;
 }
 
 void GLFWWindow::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)())
 {
-    std::cout << "Registering key event callback for key: " << static_cast<int>(key) << std::endl;
     this -> keyevent_callbacks[std::make_pair(event, static_cast<int>(key))] = callback;
 }
