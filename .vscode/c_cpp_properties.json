@@ -1,0 +1,33 @@
+{
+    "configurations": [
+        {
+            "name": "native",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/include"
+            ],
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-msvc-x64"
+        },
+        {
+            "name": "emscripten",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/emsdk/upstream/emscripten/system/include"
+            ],
+            "compilerPath": "${workspaceFolder}/emsdk/upstream/emscripten/em++.bat",
+            "intelliSenseMode": "clang-x64",
+            "cppStandard": "c++20",
+            "windowsSdkVersion": "10.0.26100.0",
+            "cStandard": "c17",
+            "mergeConfigurations": false,
+            "recursiveIncludes": {},
+            "browse": {
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ],
+    "version": 4
+}

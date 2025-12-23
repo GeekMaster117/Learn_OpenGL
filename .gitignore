@@ -49,6 +49,3 @@ build_native/
 
 # Distribution files
 dist/
-
-# VS Code
-.vscode/
