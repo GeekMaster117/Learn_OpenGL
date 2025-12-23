@@ -1,11 +1,11 @@
 # Run the commands below in the workspace directory to run with OpenGL
 ## Generate build files
 ``` shell
-cmake -B build -DBUILD_TARGET=native
+cmake -B build_native -DBUILD_TARGET=native
 ```
 ## Build Project
 ``` shell
-cmake --build build
+cmake --build build_native
 ```
 
 ## You can now run the executable file in dist/native directory
@@ -62,11 +62,11 @@ cd ..
 ```
 ## Generate build files
 ``` shell
-cmake -B build -DBUILD_TARGET=web -DCMAKE_TOOLCHAIN_FILE=emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake
+emcmake cmake -B build_web -DBUILD_TARGET=web -DCMAKE_TOOLCHAIN_FILE=emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake
 ```
 ## Build Project
 ``` shell
-cmake --build build
+cmake --build build_web
 ```
 
 ## You can now serve the index.html in dist/web directory and view in WebGL compatible browser

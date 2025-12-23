@@ -50,7 +50,12 @@ else()
 endif()
 
 # Executable
-add_executable(${APP_NAME} main.cpp)
+if (BUILD_TARGET STREQUAL "web")
+    add_executable(${APP_NAME} web_main.cpp)
+else()
+    add_executable(${APP_NAME} native_main.cpp)
+endif()
+target_include_directories(${APP_NAME} PUBLIC include)
 target_link_libraries(${APP_NAME} PRIVATE Window)
 
 if (BUILD_TARGET STREQUAL "web")

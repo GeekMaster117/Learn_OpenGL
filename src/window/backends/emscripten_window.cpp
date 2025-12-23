@@ -1,8 +1,5 @@
 #include "window/backends/emscripten_window.hpp"
 
-#include <emscripten/emscripten.h>
-#include <emscripten/html5.h>
-
 #include <stdexcept>
 
 void EmscriptenWindow::render_callback_wrapper(void* userData)

@@ -44,7 +44,8 @@
 emsdk/
 
 # Build files
-build/
+build_web/
+build_native/
 
 # Distribution files
 dist/

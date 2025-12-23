@@ -1,6 +1,7 @@
 #ifndef EMSCRIPTEN_WINDOW_HPP
 #define EMSCRIPTEN_WINDOW_HPP
 
+#include <emscripten/emscripten.h>
 #include <emscripten/html5.h>
 
 #include <map>
