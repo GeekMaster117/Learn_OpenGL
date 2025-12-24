@@ -4,7 +4,7 @@
 #include <stdexcept>
 #include <unordered_set>
 
-#include <glad/glad.h>
+#include "dependencies/opengl_dependencies.hpp"
 
 size_t VertexArrayAttributeManager::sizeofGL(GLenum type) {
     switch (type)

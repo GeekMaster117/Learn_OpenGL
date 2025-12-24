@@ -1,12 +1,10 @@
 #include "window/window.hpp"
-
-// #include "window/backends/emscripten_window.hpp" // Emscripten window
 #include "window/backends/glfw_window.hpp" // GLFW window
 
 #include "renderer/renderer.hpp"
 #include "renderer/backends/opengl_renderer.hpp"
 
-#include <cmath>
+#include "key/key.hpp"
 
 const char* vertexShaderSource = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
@@ -81,7 +79,7 @@ int main() {
 
     OpenGLRenderer::useShaderProgram(shaderProgram);
 
-    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'q', stopLoop);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_ESCAPE, stopLoop);
 
     window -> set_main_loop();
 

@@ -20,10 +20,12 @@ add_library(Window STATIC src/window/window.cpp)
 target_include_directories(Window PUBLIC include)
 
 if (BUILD_TARGET STREQUAL "web")
+    add_library(EmscriptenKey STATIC src/key/backends/emscripten_key.cpp)
+    target_include_directories(EmscriptenKey PUBLIC include)
+
     add_library(EmscriptenWindow STATIC src/window/backends/emscripten_window.cpp)
     target_include_directories(EmscriptenWindow PUBLIC include)
-
-    target_link_libraries(EmscriptenWindow PRIVATE Window)
+    target_link_libraries(EmscriptenWindow PRIVATE Window EmscriptenKey)
 else()
     # GLFW
     FetchContent_Declare(
@@ -33,16 +35,21 @@ else()
     )
     FetchContent_MakeAvailable(glfw)
 
-    add_library(glad STATIC src/glad/glad.c)
-    target_include_directories(glad PUBLIC include)
+    add_library(OpenGLDependencies STATIC src/glad/glad.c)
+    target_include_directories(OpenGLDependencies PUBLIC include)
+    target_link_libraries(OpenGLDependencies PRIVATE glfw)
+
+    add_library(GLFWKey STATIC src/key/backends/glfw_key.cpp)
+    target_include_directories(GLFWKey PUBLIC include)
+    target_link_libraries(GLFWKey PRIVATE OpenGLDependencies)
 
     add_library(GLFWWindow STATIC src/window/backends/glfw_window.cpp)
     target_include_directories(GLFWWindow PUBLIC include)
-    target_link_libraries(GLFWWindow PRIVATE Window glad glfw)
+    target_link_libraries(GLFWWindow PRIVATE Window GLFWKey OpenGLDependencies)
 
     add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
     target_include_directories(VertexArrayAttributeManager PUBLIC include)
-    target_link_libraries(VertexArrayAttributeManager PRIVATE glad)
+    target_link_libraries(VertexArrayAttributeManager PRIVATE OpenGLDependencies)
 
     add_library(OpenGLRenderer STATIC src/renderer/backends/opengl_renderer.cpp)
     target_include_directories(OpenGLRenderer PUBLIC include)

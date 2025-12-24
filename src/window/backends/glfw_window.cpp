@@ -1,5 +1,7 @@
 #include "window/backends/glfw_window.hpp"
 
+#include "key/backends/glfw_key.hpp"
+
 #include <iostream>
 #include <stdexcept>
 
@@ -98,7 +100,7 @@ void GLFWWindow::set_main_loop()
     this -> stopLoopFlag = false;
 }
 
-void GLFWWindow::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)())
+void GLFWWindow::add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)())
 {
-    this -> keyevent_callbacks[std::make_pair(event, static_cast<int>(key))] = callback;
+    this -> keyevent_callbacks[std::make_pair(event, getGLFWKey(key))] = callback;
 }

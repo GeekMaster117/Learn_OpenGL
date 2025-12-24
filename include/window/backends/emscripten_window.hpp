@@ -1,8 +1,7 @@
 #ifndef EMSCRIPTEN_WINDOW_HPP
 #define EMSCRIPTEN_WINDOW_HPP
 
-#include <emscripten/emscripten.h>
-#include <emscripten/html5.h>
+#include "dependencies/webgl_dependencies.hpp"
 
 #include <map>
 #include <utility>
@@ -18,7 +17,7 @@ class EmscriptenWindow: public Window
 
         static bool resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData);
 
-        std::map<std::pair<Window::KeyEvent, char>, void (*)()> keyevent_callbacks;
+        std::map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;
         static bool keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
         static bool keyup_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
 
@@ -32,7 +31,7 @@ class EmscriptenWindow: public Window
 
         void set_main_loop() override;
 
-        void add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)()) override;
+        void add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)()) override;
 };
 
 #endif

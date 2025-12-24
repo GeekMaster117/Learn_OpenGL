@@ -1,6 +1,6 @@
 #include "key/backends/glfw_key.hpp"
 
-#include <GLFW/glfw3.h>
+#include "dependencies/opengl_dependencies.hpp"
 
 int getGLFWKey(Key key)
 {

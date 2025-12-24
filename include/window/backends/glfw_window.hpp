@@ -1,13 +1,12 @@
 #ifndef GLFW_WINDOW_HPP
 #define GLFW_WINDOW_HPP
 
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
+#include "window/window.hpp"
+
+#include "dependencies/opengl_dependencies.hpp"
 
 #include <map>
 #include <utility>
-
-#include "window/window.hpp"
 
 class GLFWWindow: public Window
 {
@@ -31,7 +30,7 @@ class GLFWWindow: public Window
 
         void set_main_loop() override;
 
-        void add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)()) override;
+        void add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)()) override;
 };
 
 #endif

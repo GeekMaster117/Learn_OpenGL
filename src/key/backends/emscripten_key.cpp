@@ -1,6 +1,6 @@
 #include "key/backends/emscripten_key.hpp"
 
-#include <emscripten/key_codes.h>
+#include "dependencies/webgl_dependencies.hpp"
 
 int getEmscriptenKey(Key key)
 {

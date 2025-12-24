@@ -1,7 +1,9 @@
-#include <GLES2/gl2.h>
+#include "dependencies/webgl_dependencies.hpp"
 
 #include "window/window.hpp"
 #include "window/backends/emscripten_window.hpp"
+
+#include "key/key.hpp"
 
 void render()
 {
@@ -34,9 +36,9 @@ int main() {
     window -> set_render_callback(render);
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'r', setBackgroundRed);
-    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'g', setBackgroundGreen);
-    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, 'b', setBackgroundBlue);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_R, setBackgroundRed);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_G, setBackgroundGreen);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_B, setBackgroundBlue);
 
     window -> set_main_loop();
 

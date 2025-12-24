@@ -1,5 +1,8 @@
 #include "window/backends/emscripten_window.hpp"
 
+#include "key/backends/emscripten_key.hpp"
+
+#include <iostream>
 #include <stdexcept>
 
 void EmscriptenWindow::render_callback_wrapper(void* userData)
@@ -25,7 +28,7 @@ bool EmscriptenWindow::keydown_handler(int eventType, const EmscriptenKeyboardEv
 {   
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyDown, static_cast<char>(keyEvent -> key[0]));
+    std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyDown, keyEvent -> keyCode);
     if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
         self -> keyevent_callbacks[key_pair]();
@@ -38,7 +41,7 @@ bool EmscriptenWindow::keyup_handler(int eventType, const EmscriptenKeyboardEven
 {
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyUp, static_cast<char>(keyEvent -> key[0]));
+    std::pair<Window::KeyEvent, int> key_pair = std::make_pair(Window::KeyEvent::KeyUp, keyEvent -> keyCode);
     if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
         self -> keyevent_callbacks[key_pair]();
@@ -86,7 +89,7 @@ void EmscriptenWindow::set_main_loop()
     emscripten_set_main_loop_arg(EmscriptenWindow::render_callback_wrapper, this, 0, EM_TRUE);
 }
 
-void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)())
+void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)())
 {
-    this -> keyevent_callbacks[std::make_pair(event, key)] = callback;
+    this -> keyevent_callbacks[std::make_pair(event, getEmscriptenKey(key))] = callback;
 }

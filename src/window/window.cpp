@@ -42,4 +42,4 @@ void Window::stopLoop()
     this -> stopLoopFlag = true;
 }
 
-void Window::add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)()) {}
+void Window::add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)()) {}

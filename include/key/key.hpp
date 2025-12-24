@@ -1,3 +1,6 @@
+#ifndef KEY_HPP
+#define KEY_HPP
+
 enum class Key
 {
     KEY_W,
@@ -10,3 +13,4 @@ enum class Key
     KEY_B
 };
 
+#endif

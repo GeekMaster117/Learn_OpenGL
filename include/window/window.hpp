@@ -1,7 +1,7 @@
 #ifndef WINDOW_HPP
 #define WINDOW_HPP
 
-#include <string>
+#include "key/key.hpp"
 
 class Window
 {
@@ -35,7 +35,7 @@ class Window
         virtual void set_main_loop();
         void stopLoop();
 
-        virtual void add_keyevent_callback(Window::KeyEvent event, char key, void (*callback)());
+        virtual void add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)());
 };
 
 #endif
