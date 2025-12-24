@@ -65,19 +65,10 @@ else()
 endif()
 
 if (BUILD_TARGET STREQUAL "web")
-    set(EM_FLAGS
-        -sUSE_WEBGL2=1
-        -sMIN_WEBGL_VERSION=2
-        -sMAX_WEBGL_VERSION=2
-        -sFULL_ES3=1
-    )
-
     set_property(TARGET ${APP_NAME} PROPERTY LINK_LANGUAGE "CXX")
 
     set(EM_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/dist/web")
     file(MAKE_DIRECTORY ${EM_OUTPUT_DIR})
-
-    target_compile_options(${APP_NAME} PRIVATE ${EM_FLAGS})
 
     set_target_properties(${APP_NAME} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${EM_OUTPUT_DIR}"

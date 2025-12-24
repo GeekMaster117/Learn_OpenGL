@@ -62,7 +62,7 @@ cd ..
 ```
 ## Generate build files
 ``` shell
-emcmake cmake -B build_web -DBUILD_TARGET=web -DCMAKE_TOOLCHAIN_FILE=emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake
+cmake -B build_web -DBUILD_TARGET=web -DCMAKE_TOOLCHAIN_FILE=emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake
 ```
 ## Build Project
 ``` shell
