@@ -24,6 +24,7 @@ class Window
         };
 
         Window();
+        virtual void closeWindow();
 
         void set_render_callback(void (*callback)());
 

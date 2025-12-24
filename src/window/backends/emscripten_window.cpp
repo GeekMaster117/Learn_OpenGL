@@ -68,6 +68,11 @@ EmscriptenWindow::EmscriptenWindow()
     emscripten_set_resize_callback("#canvas", NULL, EM_FALSE, EmscriptenWindow::resize_callback_wrapper);
 }
 
+void EmscriptenWindow::closeWindow()
+{
+    emscripten_webgl_destroy_context(this -> context);
+}
+
 double EmscriptenWindow::get_delta_time()
 {
     double current_time = emscripten_get_now();

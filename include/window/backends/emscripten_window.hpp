@@ -26,6 +26,8 @@ class EmscriptenWindow: public Window
     public:
         EmscriptenWindow();
 
+        void closeWindow() override;
+
         double get_delta_time() override;
 
         void set_main_loop() override;

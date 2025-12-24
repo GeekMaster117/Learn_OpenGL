@@ -22,9 +22,10 @@ class GLFWWindow: public Window
 
     public:
         GLFWWindow(int width, int height, const char* title);
-        void closeWindow();
 
         static void terminate();
+
+        void closeWindow() override;
 
         double get_delta_time() override;
 

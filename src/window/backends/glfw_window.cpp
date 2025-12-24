@@ -74,7 +74,7 @@ void GLFWWindow::terminate()
 
 void GLFWWindow::closeWindow()
 {
-    glfwSetWindowShouldClose(this -> window, GLFW_TRUE);
+    glfwDestroyWindow(this -> window);
 }
 
 double GLFWWindow::get_delta_time()

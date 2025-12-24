@@ -4,6 +4,8 @@
 
 Window::Window() : resize_callback(nullptr), render_callback(nullptr) {}
 
+void Window::closeWindow() {}
+
 void Window::set_render_callback(void (*callback)())
 {
     this -> render_callback = callback;
