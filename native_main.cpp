@@ -1,8 +1,7 @@
 #include "window/window.hpp"
-#include "window/backends/glfw_window.hpp" // GLFW window
+#include "window/backends/glfw_window.hpp"
 
 #include "renderer/renderer.hpp"
-#include "renderer/backends/opengl_renderer.hpp"
 
 #include "key/key.hpp"
 
@@ -37,13 +36,13 @@ Window* window;
 
 void render()
 {   
-    clearWindow(0.0f, 0.0f, 0.0f, 1.0f);
-    OpenGLRenderer::drawVertices();
+    Renderer::clearWindow(0.0f, 0.0f, 0.0f, 1.0f);
+    Renderer::drawVertices();
 }
 
 void resize(int width, int height)
 {
-    setViewport(0, 0, width, height);
+    Renderer::setViewport(0, 0, width, height);
 }
 
 void stopLoop()
@@ -56,28 +55,28 @@ int main() {
     window -> set_resize_callback(resize);
     window -> set_render_callback(render);
 
-    OpenGLRenderer* renderer = new OpenGLRenderer();
+    Renderer* renderer = new Renderer();
 
-    unsigned int VBO = OpenGLRenderer::createBufferObject();
-    OpenGLRenderer::bindVertices(VBO, vertices, sizeof(vertices), OpenGLRenderer::BufferUsage::DYNAMIC_DRAW);
+    unsigned int VBO = Renderer::createBufferObject();
+    Renderer::bindVertices(VBO, vertices, sizeof(vertices), Renderer::BufferUsage::DYNAMIC_DRAW);
 
     unsigned int VAO = renderer -> createVertexArrayObject();
 
-    renderer -> addVertexArrayAttribute(VAO, 0, 3, GL_FLOAT, false);
-    renderer -> addVertexArrayAttribute(VAO, 1, 3, GL_FLOAT, false);
+    renderer -> addVertexArrayAttribute(VAO, 0, 3, Renderer::AttributeType::FLOAT, false);
+    renderer -> addVertexArrayAttribute(VAO, 1, 3, Renderer::AttributeType::FLOAT, false);
     renderer -> bindVertexArrayAttributes(VAO);
 
     unsigned int shaders[] = {
-        OpenGLRenderer::compileShader(vertexShaderSource, OpenGLRenderer::ShaderType::VERTEX_SHADER),
-        OpenGLRenderer::compileShader(fragmentShaderSource, OpenGLRenderer::ShaderType::FRAGMENT_SHADER)
+        Renderer::compileShader(vertexShaderSource, Renderer::ShaderType::VERTEX_SHADER),
+        Renderer::compileShader(fragmentShaderSource, Renderer::ShaderType::FRAGMENT_SHADER)
     };
 
-    unsigned int shaderProgram = OpenGLRenderer::createShaderProgram(shaders, 2);
+    unsigned int shaderProgram = Renderer::createShaderProgram(shaders, 2);
 
-    OpenGLRenderer::deleteShader(shaders[0]);
-    OpenGLRenderer::deleteShader(shaders[1]);
+    Renderer::deleteShader(shaders[0]);
+    Renderer::deleteShader(shaders[1]);
 
-    OpenGLRenderer::useShaderProgram(shaderProgram);
+    Renderer::useShaderProgram(shaderProgram);
 
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_ESCAPE, stopLoop);
 

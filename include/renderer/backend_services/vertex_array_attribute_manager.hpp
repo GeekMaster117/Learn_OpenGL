@@ -1,11 +1,15 @@
 #ifndef VERTEX_ARRAY_ATTRIBUTE_MANAGER_HPP
 #define VERTEX_ARRAY_ATTRIBUTE_MANAGER_HPP
 
+#ifdef EMSCRIPTEN
+    #include "dependencies/webgl_dependencies.hpp"
+#else
+    #include "dependencies/opengl_dependencies.hpp"
+#endif
+
 #include <stddef.h>
 #include <vector>
 #include <unordered_map>
-
-#include "dependencies/opengl_dependencies.hpp"
 
 class VertexArrayAttributeManager {
     public:

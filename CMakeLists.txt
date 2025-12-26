@@ -19,6 +19,13 @@ endif()
 add_library(Window STATIC src/window/window.cpp)
 target_include_directories(Window PUBLIC include)
 
+add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
+target_include_directories(VertexArrayAttributeManager PUBLIC include)
+
+add_library(Renderer STATIC src/renderer/renderer.cpp)
+target_include_directories(Renderer PUBLIC include)
+target_link_libraries(Renderer PRIVATE VertexArrayAttributeManager)
+
 if (BUILD_TARGET STREQUAL "web")
     add_library(EmscriptenKey STATIC src/key/backends/emscripten_key.cpp)
     target_include_directories(EmscriptenKey PUBLIC include)
@@ -47,13 +54,7 @@ else()
     target_include_directories(GLFWWindow PUBLIC include)
     target_link_libraries(GLFWWindow PRIVATE Window GLFWKey OpenGLDependencies)
 
-    add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
-    target_include_directories(VertexArrayAttributeManager PUBLIC include)
     target_link_libraries(VertexArrayAttributeManager PRIVATE OpenGLDependencies)
-
-    add_library(OpenGLRenderer STATIC src/renderer/backends/opengl_renderer.cpp)
-    target_include_directories(OpenGLRenderer PUBLIC include)
-    target_link_libraries(OpenGLRenderer PRIVATE VertexArrayAttributeManager)
 endif()
 
 # Executable
@@ -68,7 +69,7 @@ target_link_libraries(${APP_NAME} PRIVATE Window)
 if (BUILD_TARGET STREQUAL "web")
     target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)
 else()
-    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow OpenGLRenderer)
+    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow Renderer)
 endif()
 
 if (BUILD_TARGET STREQUAL "web")
