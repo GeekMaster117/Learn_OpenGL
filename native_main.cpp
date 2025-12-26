@@ -33,16 +33,31 @@ float vertices[] = {
 };
 
 Window* window;
+float backgroundColor[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 
 void render()
-{   
-    Renderer::clearWindow(0.0f, 0.0f, 0.0f, 1.0f);
+{
+    Renderer::clearWindow(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
     Renderer::drawVertices();
 }
 
 void resize(int width, int height)
 {
     Renderer::setViewport(0, 0, width, height);
+}
+
+void setBackgroundWhite()
+{
+    backgroundColor[0] = 1.0f;
+    backgroundColor[1] = 1.0f;
+    backgroundColor[2] = 1.0f;
+}
+
+void setBackgroundBlack()
+{
+    backgroundColor[0] = 0.0f;
+    backgroundColor[1] = 0.0f;
+    backgroundColor[2] = 0.0f;
 }
 
 void stopLoop()
@@ -79,6 +94,8 @@ int main() {
     Renderer::useShaderProgram(shaderProgram);
 
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_ESCAPE, stopLoop);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_W, setBackgroundWhite);
+    window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_B, setBackgroundBlack);
 
     window -> set_main_loop();
 
