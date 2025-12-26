@@ -67,7 +67,7 @@ target_include_directories(${APP_NAME} PUBLIC include)
 target_link_libraries(${APP_NAME} PRIVATE Window)
 
 if (BUILD_TARGET STREQUAL "web")
-    target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)
+    target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow Renderer)
 else()
     target_link_libraries(${APP_NAME} PRIVATE GLFWWindow Renderer)
 endif()
@@ -77,6 +77,14 @@ if (BUILD_TARGET STREQUAL "web")
 
     set(EM_OUTPUT_DIR "${CMAKE_SOURCE_DIR}/dist/web")
     file(MAKE_DIRECTORY ${EM_OUTPUT_DIR})
+
+    target_link_options(${APP_NAME} PRIVATE
+        -sUSE_WEBGL2=1
+        -sMIN_WEBGL_VERSION=2
+        -sMAX_WEBGL_VERSION=2
+        -sFULL_ES3=1
+        -sALLOW_MEMORY_GROWTH=1
+    )
 
     set_target_properties(${APP_NAME} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${EM_OUTPUT_DIR}"

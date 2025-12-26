@@ -122,6 +122,7 @@ unsigned int Renderer::compileShader(const char* source, Renderer::ShaderType ty
     shader = glCreateShader(glShaderType);
     glShaderSource(shader, 1, &source, NULL);
     glCompileShader(shader);
+
     return shader;
 }
 
