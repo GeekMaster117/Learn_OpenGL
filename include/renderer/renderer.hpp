@@ -60,7 +60,7 @@ class Renderer
         static void useShaderProgram(unsigned int program);
         static void updateShaderVariable(unsigned int program, const char* variableName, float r, float g, float b, float a);
 
-        static void drawVertices();
+        static void drawTriangles(int index, size_t count);
 };
 
 #endif

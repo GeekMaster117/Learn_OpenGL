@@ -26,10 +26,14 @@ const char* fragmentShaderSource = "#version 330 core\n"
 ;
 
 float vertices[] = {
-    // positions         // colors
-     0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // bottom right
-    -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // bottom left
-     0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
+    // positions        // colors
+    -0.9f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f, // right
+    -0.0f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, // left
+    -0.45f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, // top
+
+    0.0f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f, // left
+    0.9f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f, // right
+    0.45f, 0.5f, 0.0f,  0.0f, 0.0f, 1.0f, // top
 };
 
 Window* window;
@@ -38,7 +42,7 @@ float backgroundColor[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 void render()
 {
     Renderer::clearWindow(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
-    Renderer::drawVertices();
+    Renderer::drawTriangles(0, 6);
 }
 
 void resize(int width, int height)

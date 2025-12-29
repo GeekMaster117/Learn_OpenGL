@@ -1,6 +1,7 @@
 #include "renderer/renderer.hpp"
 
 #include <string>
+#include <iostream>
 #include <stdexcept>
 
 GLenum Renderer::getShaderGLEnum(Renderer::ShaderType type)
@@ -123,6 +124,15 @@ unsigned int Renderer::compileShader(const char* source, Renderer::ShaderType ty
     glShaderSource(shader, 1, &source, NULL);
     glCompileShader(shader);
 
+    int success;
+    char infoLog[512];
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+    if (!success)
+    {
+        glGetShaderInfoLog(shader, 512, NULL, infoLog);
+        std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
+    }
+
     return shader;
 }
 
@@ -138,6 +148,15 @@ unsigned int Renderer::createShaderProgram(unsigned int* shaders, int count)
         glAttachShader(program, shaders[i]);
     }
     glLinkProgram(program);
+
+    int success;
+    char infoLog[512];
+    glGetProgramiv(program, GL_LINK_STATUS, &success);
+    if (!success) {
+        glGetProgramInfoLog(program, 512, NULL, infoLog);
+        std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
+    }
+
     return program;
 }
 
@@ -152,7 +171,7 @@ void Renderer::updateShaderVariable(unsigned int program, const char* variableNa
     glUniform4f(variableNameLocation, r, g, b, a);
 }
 
-void Renderer::drawVertices()
+void Renderer::drawTriangles(int index, size_t count)
 {
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glDrawArrays(GL_TRIANGLES, index, static_cast<GLsizei>(count));
 }

@@ -40,7 +40,7 @@ float backgroundColor[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 void render()
 {
     Renderer::clearWindow(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
-    Renderer::drawVertices();
+    Renderer::drawTriangles(0, 3);
 }
 
 void resize(int width, int height)
