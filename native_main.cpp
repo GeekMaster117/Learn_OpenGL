@@ -27,13 +27,14 @@ const char* fragmentShaderSource = "#version 330 core\n"
 
 float vertices[] = {
     // positions        // colors
-    -0.9f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f, // right
-    -0.0f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, // left
-    -0.45f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, // top
-
-    0.0f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f, // left
-    0.9f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f, // right
-    0.45f, 0.5f, 0.0f,  0.0f, 0.0f, 1.0f, // top
+    0.5f,  0.5f, 0.0f,  1.0f, 0.0f, 0.0f,
+    0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,
+    -0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
+    -0.5f,  0.5f, 0.0,  1.0f, 1.0f, 0.0f
+};
+unsigned int indices[] = {
+    0, 1, 3,
+    1, 2, 3
 };
 
 Window* window;
@@ -42,7 +43,7 @@ float backgroundColor[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 void render()
 {
     Renderer::clearWindow(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
-    Renderer::drawTriangles(0, 6);
+    Renderer::drawElements(0, 6, Renderer::AttributeType::UNSIGNED_INT);
 }
 
 void resize(int width, int height)
@@ -77,13 +78,15 @@ int main() {
     Renderer* renderer = new Renderer();
 
     unsigned int VBO = Renderer::createBufferObject();
-    Renderer::bindVertices(VBO, vertices, sizeof(vertices), Renderer::BufferUsage::DYNAMIC_DRAW);
+    Renderer::bindVertices(VBO, vertices, sizeof(vertices), Renderer::BufferUsage::STATIC_DRAW);
 
     unsigned int VAO = renderer -> createVertexArrayObject();
-
     renderer -> addVertexArrayAttribute(VAO, 0, 3, Renderer::AttributeType::FLOAT, false);
     renderer -> addVertexArrayAttribute(VAO, 1, 3, Renderer::AttributeType::FLOAT, false);
     renderer -> bindVertexArrayAttributes(VAO);
+
+    unsigned int EBO = Renderer::createBufferObject();
+    Renderer::bindElementIndices(EBO, indices, sizeof(indices), Renderer::BufferUsage::STATIC_DRAW);
 
     unsigned int shaders[] = {
         Renderer::compileShader(vertexShaderSource, Renderer::ShaderType::VERTEX_SHADER),

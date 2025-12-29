@@ -46,6 +46,24 @@ GLenum Renderer::getAttributeTypeGLEnum(Renderer::AttributeType type)
     }
 }
 
+size_t Renderer::getAttributeTypeSize(Renderer::AttributeType type)
+{
+    switch (type) {
+        case Renderer::AttributeType::FLOAT:
+            return sizeof(float);
+        case Renderer::AttributeType::INT:
+            return sizeof(int);
+        case Renderer::AttributeType::UNSIGNED_INT:
+            return sizeof(unsigned int);
+        case Renderer::AttributeType::BYTE:
+            return sizeof(char);
+        case Renderer::AttributeType::UNSIGNED_BYTE:
+            return sizeof(unsigned char);
+        default:
+            throw std::invalid_argument("Unknown attribute type: " + std::to_string(static_cast<int>(type)));
+    }
+}
+
 void Renderer::createVAOManager(unsigned int VAO)
 {
     this -> vaoManagerMap[VAO] = new VertexArrayAttributeManager();
@@ -107,6 +125,12 @@ void Renderer::bindVertices(unsigned int bufferObject, float* vertices, size_t s
 {
     glBindBuffer(GL_ARRAY_BUFFER, bufferObject);
     glBufferData(GL_ARRAY_BUFFER, size, vertices, Renderer::getBufferUsageGLEnum(usage));
+}
+
+void Renderer::bindElementIndices(unsigned int bufferObject, unsigned int* indices, size_t size, Renderer::BufferUsage usage)
+{
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, bufferObject);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, size, indices, Renderer::getBufferUsageGLEnum(usage));
 }
 
 void Renderer::bindVertexArrayAttributes(unsigned int VAO)
@@ -171,7 +195,12 @@ void Renderer::updateShaderVariable(unsigned int program, const char* variableNa
     glUniform4f(variableNameLocation, r, g, b, a);
 }
 
-void Renderer::drawTriangles(int index, size_t count)
+void Renderer::drawTriangles(int offset, size_t count)
 {
-    glDrawArrays(GL_TRIANGLES, index, static_cast<GLsizei>(count));
+    glDrawArrays(GL_TRIANGLES, offset, static_cast<GLsizei>(count));
+}
+
+void Renderer::drawElements(int offset, size_t count, Renderer::AttributeType type)
+{
+    glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(count), getAttributeTypeGLEnum(type), reinterpret_cast<void*>(offset * getAttributeTypeSize(type)));
 }

@@ -35,6 +35,7 @@ class Renderer
         static GLenum getShaderGLEnum(ShaderType type);
         static GLenum getBufferUsageGLEnum(BufferUsage usage);
         static GLenum getAttributeTypeGLEnum(AttributeType type);
+        static size_t getAttributeTypeSize(AttributeType type);
 
         void createVAOManager(unsigned int VAO);
         VertexArrayAttributeManager* getVAOManager(unsigned int VAO);
@@ -51,6 +52,7 @@ class Renderer
         void addVertexArrayAttribute(unsigned int VAO, int index, size_t size, AttributeType type, bool normalised);
 
         static void bindVertices(unsigned int bufferObject, float* vertices, size_t size, BufferUsage usage);
+        static void bindElementIndices(unsigned int bufferObject, unsigned int* indices, size_t size, BufferUsage usage);
         void bindVertexArrayAttributes(unsigned int VAO);
 
         static unsigned int compileShader(const char* source, ShaderType type);
@@ -60,7 +62,8 @@ class Renderer
         static void useShaderProgram(unsigned int program);
         static void updateShaderVariable(unsigned int program, const char* variableName, float r, float g, float b, float a);
 
-        static void drawTriangles(int index, size_t count);
+        static void drawTriangles(int offset, size_t count);
+        static void drawElements(int offset, size_t count, Renderer::AttributeType type);
 };
 
 #endif
