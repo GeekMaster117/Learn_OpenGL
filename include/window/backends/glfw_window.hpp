@@ -20,7 +20,7 @@ class GLFWWindow: public Window
         double last_frame_time = 0.0f;
 
     public:
-        GLFWWindow(int width, int height, const char* title);
+        GLFWWindow(const int width, const int height, const char* title);
 
         static void terminate();
 

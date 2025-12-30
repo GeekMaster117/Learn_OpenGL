@@ -32,38 +32,38 @@ class Renderer
     private:
         std::unordered_map<unsigned int, VertexArrayAttributeManager*> vaoManagerMap;
 
-        static GLenum getShaderGLEnum(ShaderType type);
-        static GLenum getBufferUsageGLEnum(BufferUsage usage);
-        static GLenum getAttributeTypeGLEnum(AttributeType type);
-        static size_t getAttributeTypeSize(AttributeType type);
+        static GLenum getShaderGLEnum(const ShaderType type);
+        static GLenum getBufferUsageGLEnum(const BufferUsage usage);
+        static GLenum getAttributeTypeGLEnum(const AttributeType type);
+        static size_t getAttributeTypeSize(const AttributeType type);
 
-        void createVAOManager(unsigned int VAO);
-        VertexArrayAttributeManager* getVAOManager(unsigned int VAO);
+        void createVAOManager(const unsigned int VAO);
+        VertexArrayAttributeManager* getVAOManager(const unsigned int VAO) const;
 
     public:
         Renderer();
 
-        static void clearWindow(float r, float g, float b, float a);
-        static void setViewport(int x, int y, int width, int height);
+        static void clearWindow(const float r, const float g, const float b, const float a);
+        static void setViewport(const int x, const int y, const int width, const int height);
 
         static unsigned int createBufferObject();
 
         unsigned int createVertexArrayObject();
-        void addVertexArrayAttribute(unsigned int VAO, int index, size_t size, AttributeType type, bool normalised);
+        void addVertexArrayAttribute(const unsigned int VAO, const int index, const size_t size, const AttributeType type, const bool normalised);
 
-        static void bindVertices(unsigned int bufferObject, float* vertices, size_t size, BufferUsage usage);
-        static void bindElementIndices(unsigned int bufferObject, unsigned int* indices, size_t size, BufferUsage usage);
-        void bindVertexArrayAttributes(unsigned int VAO);
+        static void bindVertices(const unsigned int bufferObject, const float* vertices, const size_t size, const BufferUsage usage);
+        static void bindElementIndices(const unsigned int bufferObject, const unsigned int* indices, const size_t size, const BufferUsage usage);
+        void bindVertexArrayAttributes(const unsigned int VAO) const;
 
-        static unsigned int compileShader(const char* source, ShaderType type);
-        static void deleteShader(unsigned int shader);
+        static unsigned int compileShader(const char* source, const ShaderType type);
+        static void deleteShader(const unsigned int shader);
 
-        static unsigned int createShaderProgram(unsigned int* shaders, int count);
-        static void useShaderProgram(unsigned int program);
-        static void updateShaderVariable(unsigned int program, const char* variableName, float r, float g, float b, float a);
+        static unsigned int createShaderProgram(const unsigned int* shaders, const int count);
+        static void useShaderProgram(const unsigned int program);
+        static void updateShaderVariable(const unsigned int program, const char* variableName, const float r, const float g, const float b, const float a);
 
-        static void drawTriangles(int offset, size_t count);
-        static void drawElements(int offset, size_t count, Renderer::AttributeType type);
+        static void drawTriangles(const int offset, const size_t count);
+        static void drawElements(const int offset, const size_t count, const Renderer::AttributeType type);
 };
 
 #endif

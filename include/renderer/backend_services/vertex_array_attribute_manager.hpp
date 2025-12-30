@@ -26,16 +26,16 @@ class VertexArrayAttributeManager {
         std::vector<VertexArrayAttribute> attributes;
         size_t stride = 0;
 
-        static size_t sizeofGL(GLenum type);
+        static size_t sizeofGL(const GLenum type);
 
     public:
         VertexArrayAttributeManager();
 
-        VertexArrayAttributeManager(VertexArrayAttribute* attributes, size_t attributesSize);
+        VertexArrayAttributeManager(const VertexArrayAttribute* attributes, const size_t attributesSize);
 
-        void upsertVertexArrayAttributes(VertexArrayAttribute* attributes, size_t attributesSize);
+        void upsertVertexArrayAttributes(const VertexArrayAttribute* attributes, const size_t attributesSize);
 
-        void bindAttributes(unsigned int VAO);
+        void bindAttributes(const unsigned int VAO) const;
 };
 
 #endif

@@ -3,6 +3,6 @@
 
 #include "key/key.hpp"
 
-int getEmscriptenKey(Key key);
+int getEmscriptenKey(const Key key);
 
 #endif

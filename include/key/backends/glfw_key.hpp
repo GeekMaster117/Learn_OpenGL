@@ -3,6 +3,6 @@
 
 #include "key/key.hpp"
 
-int getGLFWKey(Key key);
+int getGLFWKey(const Key key);
 
 #endif

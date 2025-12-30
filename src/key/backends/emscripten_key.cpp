@@ -2,7 +2,7 @@
 
 #include "dependencies/webgl_dependencies.hpp"
 
-int getEmscriptenKey(Key key)
+int getEmscriptenKey(const Key key)
 {
     switch (key)
     {

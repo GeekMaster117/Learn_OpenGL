@@ -28,21 +28,21 @@ size_t VertexArrayAttributeManager::sizeofGL(GLenum type) {
 
 VertexArrayAttributeManager::VertexArrayAttributeManager() {}
 
-VertexArrayAttributeManager::VertexArrayAttributeManager(VertexArrayAttribute* attributes, size_t attributesSize)
+VertexArrayAttributeManager::VertexArrayAttributeManager(const VertexArrayAttribute* attributes, const size_t attributesSize)
 {
     upsertVertexArrayAttributes(attributes, attributesSize);
 }
 
-void VertexArrayAttributeManager::upsertVertexArrayAttributes(VertexArrayAttribute* attributes, size_t attributesSize)
+void VertexArrayAttributeManager::upsertVertexArrayAttributes(const VertexArrayAttribute* attributes, const size_t attributesSize)
 {
     for(size_t idx = 0; idx < attributesSize; ++idx)
     {
         const VertexArrayAttribute& attribute = attributes[idx];
 
-        auto it = this -> indexVectorMap.find(attribute.index);
+        const auto it = this -> indexVectorMap.find(attribute.index);
         if (it != this -> indexVectorMap.end()) 
         {
-            size_t vectorIndex = it -> second;
+            const size_t vectorIndex = it -> second;
 
             VertexArrayAttribute& existingAttribute = this -> attributes[vectorIndex];
             this -> stride -= existingAttribute.size * sizeofGL(existingAttribute.type);
@@ -58,7 +58,7 @@ void VertexArrayAttributeManager::upsertVertexArrayAttributes(VertexArrayAttribu
     }
 }
 
-void VertexArrayAttributeManager::bindAttributes(unsigned int VAO)
+void VertexArrayAttributeManager::bindAttributes(const unsigned int VAO) const
 {
     glBindVertexArray(VAO);
 

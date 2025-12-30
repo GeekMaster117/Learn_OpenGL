@@ -4,7 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 
-GLenum Renderer::getShaderGLEnum(Renderer::ShaderType type)
+GLenum Renderer::getShaderGLEnum(const Renderer::ShaderType type)
 {
     switch (type) {
         case Renderer::ShaderType::VERTEX_SHADER:
@@ -16,7 +16,7 @@ GLenum Renderer::getShaderGLEnum(Renderer::ShaderType type)
     }
 }
 
-GLenum Renderer::getBufferUsageGLEnum(Renderer::BufferUsage usage)
+GLenum Renderer::getBufferUsageGLEnum(const Renderer::BufferUsage usage)
 {
     switch (usage) {
         case Renderer::BufferUsage::STATIC_DRAW:
@@ -28,7 +28,7 @@ GLenum Renderer::getBufferUsageGLEnum(Renderer::BufferUsage usage)
     }
 }
 
-GLenum Renderer::getAttributeTypeGLEnum(Renderer::AttributeType type)
+GLenum Renderer::getAttributeTypeGLEnum(const Renderer::AttributeType type)
 {
     switch (type) {
         case Renderer::AttributeType::FLOAT:
@@ -46,7 +46,7 @@ GLenum Renderer::getAttributeTypeGLEnum(Renderer::AttributeType type)
     }
 }
 
-size_t Renderer::getAttributeTypeSize(Renderer::AttributeType type)
+size_t Renderer::getAttributeTypeSize(const Renderer::AttributeType type)
 {
     switch (type) {
         case Renderer::AttributeType::FLOAT:
@@ -64,14 +64,14 @@ size_t Renderer::getAttributeTypeSize(Renderer::AttributeType type)
     }
 }
 
-void Renderer::createVAOManager(unsigned int VAO)
+void Renderer::createVAOManager(const unsigned int VAO)
 {
     this -> vaoManagerMap[VAO] = new VertexArrayAttributeManager();
 }
 
-VertexArrayAttributeManager* Renderer::getVAOManager(unsigned int VAO)
+VertexArrayAttributeManager* Renderer::getVAOManager(const unsigned int VAO) const
 {
-    auto it = this -> vaoManagerMap.find(VAO);
+    const auto it = this -> vaoManagerMap.find(VAO);
     if (it != this -> vaoManagerMap.end())
         return it -> second;
     else
@@ -80,13 +80,13 @@ VertexArrayAttributeManager* Renderer::getVAOManager(unsigned int VAO)
 
 Renderer::Renderer() {}
 
-void Renderer::clearWindow(float r, float g, float b, float a)
+void Renderer::clearWindow(const float r, const float g, const float b, const float a)
 {
     glClearColor(r, g, b, a);
     glClear(GL_COLOR_BUFFER_BIT);
 }
 
-void Renderer::setViewport(int x, int y, int width, int height)
+void Renderer::setViewport(const int x, const int y, const int width, const int height)
 {
     glViewport(x, y, width, height);
 }
@@ -108,7 +108,7 @@ unsigned int Renderer::createVertexArrayObject()
     return vao;
 }
 
-void Renderer::addVertexArrayAttribute(unsigned int VAO, int index, size_t size, AttributeType type, bool normalised)
+void Renderer::addVertexArrayAttribute(const unsigned int VAO, const int index, const size_t size, const AttributeType type, const bool normalised)
 {
     VertexArrayAttributeManager::VertexArrayAttribute attribute = {
         index,
@@ -121,25 +121,25 @@ void Renderer::addVertexArrayAttribute(unsigned int VAO, int index, size_t size,
     manager -> upsertVertexArrayAttributes(&attribute, 1);
 }
 
-void Renderer::bindVertices(unsigned int bufferObject, float* vertices, size_t size, Renderer::BufferUsage usage)
+void Renderer::bindVertices(const unsigned int bufferObject, const float* vertices, const size_t size, const Renderer::BufferUsage usage)
 {
     glBindBuffer(GL_ARRAY_BUFFER, bufferObject);
     glBufferData(GL_ARRAY_BUFFER, size, vertices, Renderer::getBufferUsageGLEnum(usage));
 }
 
-void Renderer::bindElementIndices(unsigned int bufferObject, unsigned int* indices, size_t size, Renderer::BufferUsage usage)
+void Renderer::bindElementIndices(const unsigned int bufferObject, const unsigned int* indices, const size_t size, const Renderer::BufferUsage usage)
 {
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, bufferObject);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, size, indices, Renderer::getBufferUsageGLEnum(usage));
 }
 
-void Renderer::bindVertexArrayAttributes(unsigned int VAO)
+void Renderer::bindVertexArrayAttributes(const unsigned int VAO) const
 {
     VertexArrayAttributeManager* manager = this -> getVAOManager(VAO);
     manager -> bindAttributes(VAO);
 }
 
-unsigned int Renderer::compileShader(const char* source, Renderer::ShaderType type)
+unsigned int Renderer::compileShader(const char* source, const Renderer::ShaderType type)
 {
     unsigned int shader;
     int glShaderType = Renderer::getShaderGLEnum(type);
@@ -160,12 +160,12 @@ unsigned int Renderer::compileShader(const char* source, Renderer::ShaderType ty
     return shader;
 }
 
-void Renderer::deleteShader(unsigned int shader)
+void Renderer::deleteShader(const unsigned int shader)
 {
     glDeleteShader(shader);
 }
 
-unsigned int Renderer::createShaderProgram(unsigned int* shaders, int count)
+unsigned int Renderer::createShaderProgram(const unsigned int* shaders, const int count)
 {
     unsigned int program = glCreateProgram();
     for (int i = 0; i < count; ++i) {
@@ -184,23 +184,23 @@ unsigned int Renderer::createShaderProgram(unsigned int* shaders, int count)
     return program;
 }
 
-void Renderer::useShaderProgram(unsigned int program)
+void Renderer::useShaderProgram(const unsigned int program)
 {
     glUseProgram(program);
 }
 
-void Renderer::updateShaderVariable(unsigned int program, const char* variableName, float r, float g, float b, float a)
+void Renderer::updateShaderVariable(const unsigned int program, const char* variableName, const float r, const float g, const float b, const float a)
 {
-    int variableNameLocation = glGetUniformLocation(program, variableName);
+    const int variableNameLocation = glGetUniformLocation(program, variableName);
     glUniform4f(variableNameLocation, r, g, b, a);
 }
 
-void Renderer::drawTriangles(int offset, size_t count)
+void Renderer::drawTriangles(const int offset, const size_t count)
 {
     glDrawArrays(GL_TRIANGLES, offset, static_cast<GLsizei>(count));
 }
 
-void Renderer::drawElements(int offset, size_t count, Renderer::AttributeType type)
+void Renderer::drawElements(const int offset, const size_t count, const Renderer::AttributeType type)
 {
     glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(count), getAttributeTypeGLEnum(type), reinterpret_cast<void*>(offset * getAttributeTypeSize(type)));
 }

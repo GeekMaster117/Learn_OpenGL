@@ -7,7 +7,7 @@
 
 void GLFWWindow::resize_callback_wrapper(GLFWwindow* window, int width, int height)
 {   
-    GLFWWindow* self = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
+    const GLFWWindow* self = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
     self -> call_resize_callback(width, height);
 }
 
@@ -30,7 +30,7 @@ void GLFWWindow::key_callback(GLFWwindow* window, int key, int scancode, int act
     }
 }
 
-GLFWWindow::GLFWWindow(int width, int height, const char* title)
+GLFWWindow::GLFWWindow(const int width, const int height, const char* title)
 {
     if (!glfwInit())
     {

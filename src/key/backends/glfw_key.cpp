@@ -2,7 +2,7 @@
 
 #include "dependencies/opengl_dependencies.hpp"
 
-int getGLFWKey(Key key)
+int getGLFWKey(const Key key)
 {
     switch (key)
     {

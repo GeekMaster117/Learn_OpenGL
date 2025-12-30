@@ -25,14 +25,14 @@ const char* fragmentShaderSource = "#version 330 core\n"
     "}\0"
 ;
 
-float vertices[] = {
+const float vertices[] = {
     // positions        // colors
     0.5f,  0.5f, 0.0f,  1.0f, 0.0f, 0.0f,
     0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,
     -0.5f, -0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
     -0.5f,  0.5f, 0.0,  1.0f, 1.0f, 0.0f
 };
-unsigned int indices[] = {
+const unsigned int indices[] = {
     0, 1, 3,
     1, 2, 3
 };
@@ -77,23 +77,23 @@ int main() {
 
     Renderer* renderer = new Renderer();
 
-    unsigned int VBO = Renderer::createBufferObject();
+    const unsigned int VBO = Renderer::createBufferObject();
     Renderer::bindVertices(VBO, vertices, sizeof(vertices), Renderer::BufferUsage::STATIC_DRAW);
 
-    unsigned int VAO = renderer -> createVertexArrayObject();
+    const unsigned int VAO = renderer -> createVertexArrayObject();
     renderer -> addVertexArrayAttribute(VAO, 0, 3, Renderer::AttributeType::FLOAT, false);
     renderer -> addVertexArrayAttribute(VAO, 1, 3, Renderer::AttributeType::FLOAT, false);
     renderer -> bindVertexArrayAttributes(VAO);
 
-    unsigned int EBO = Renderer::createBufferObject();
+    const unsigned int EBO = Renderer::createBufferObject();
     Renderer::bindElementIndices(EBO, indices, sizeof(indices), Renderer::BufferUsage::STATIC_DRAW);
 
-    unsigned int shaders[] = {
+    const unsigned int shaders[] = {
         Renderer::compileShader(vertexShaderSource, Renderer::ShaderType::VERTEX_SHADER),
         Renderer::compileShader(fragmentShaderSource, Renderer::ShaderType::FRAGMENT_SHADER)
     };
 
-    unsigned int shaderProgram = Renderer::createShaderProgram(shaders, 2);
+    const unsigned int shaderProgram = Renderer::createShaderProgram(shaders, 2);
 
     Renderer::deleteShader(shaders[0]);
     Renderer::deleteShader(shaders[1]);

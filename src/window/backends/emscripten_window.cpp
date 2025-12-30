@@ -20,7 +20,7 @@ void EmscriptenWindow::render_callback_wrapper(void* userData)
 
 bool EmscriptenWindow::resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData)
 {
-    EmscriptenWindow* self = (EmscriptenWindow*)(userData);
+    const EmscriptenWindow* self = (EmscriptenWindow*)(userData);
     return self -> call_resize_callback(uiEvent -> windowInnerWidth, uiEvent -> windowInnerHeight);
 }
 
@@ -28,7 +28,7 @@ bool EmscriptenWindow::keydown_handler(int eventType, const EmscriptenKeyboardEv
 {   
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyDown, keyEvent -> keyCode);
+    const std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyDown, keyEvent -> keyCode);
     if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
         self -> keyevent_callbacks[key_pair]();
@@ -41,7 +41,7 @@ bool EmscriptenWindow::keyup_handler(int eventType, const EmscriptenKeyboardEven
 {
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    std::pair<Window::KeyEvent, int> key_pair = std::make_pair(Window::KeyEvent::KeyUp, keyEvent -> keyCode);
+    const std::pair<Window::KeyEvent, int> key_pair = std::make_pair(Window::KeyEvent::KeyUp, keyEvent -> keyCode);
     if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
         self -> keyevent_callbacks[key_pair]();
@@ -78,8 +78,8 @@ void EmscriptenWindow::closeWindow()
 
 double EmscriptenWindow::get_delta_time()
 {
-    double current_time = emscripten_get_now();
-    double delta_time = current_time - this -> last_frame_time;
+    const double current_time = emscripten_get_now();
+    const double delta_time = current_time - this -> last_frame_time;
     this -> last_frame_time = current_time;
     return delta_time;
 }

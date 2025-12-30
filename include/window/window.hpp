@@ -10,9 +10,9 @@ class Window
         void (*render_callback)();
 
     protected:
-        void call_render_callback();
+        void call_render_callback() const;
 
-        bool call_resize_callback(int width, int height);
+        bool call_resize_callback(const int width, const int height) const;
 
         bool stopLoopFlag = false;
     
