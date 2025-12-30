@@ -2,6 +2,7 @@
 #include "window/backends/emscripten_window.hpp"
 
 #include "renderer/renderer.hpp"
+#include "shader/shader.hpp"
 
 #include "key/key.hpp"
 
@@ -78,17 +79,15 @@ int main() {
     renderer -> addVertexArrayAttribute(VAO, 1, 3, Renderer::AttributeType::FLOAT, false);
     renderer -> bindVertexArrayAttributes(VAO);
 
-    const unsigned int shaders[] = {
-        Renderer::compileShader(vertexShaderSource, Renderer::ShaderType::VERTEX_SHADER),
-        Renderer::compileShader(fragmentShaderSource, Renderer::ShaderType::FRAGMENT_SHADER)
-    };
+    Shader* shader = new Shader();
 
-    const unsigned int shaderProgram = Renderer::createShaderProgram(shaders, 2);
+    shader -> compileShader(vertexShaderSource, Shader::ShaderType::VERTEX_SHADER);
+    shader -> compileShader(fragmentShaderSource, Shader::ShaderType::FRAGMENT_SHADER);
 
-    Renderer::deleteShader(shaders[0]);
-    Renderer::deleteShader(shaders[1]);
+    shader -> link();
+    shader -> use();
 
-    Renderer::useShaderProgram(shaderProgram);
+    shader -> deleteAllShaders();
 
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_W, setBackgroundWhite);
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_B, setBackgroundBlack);

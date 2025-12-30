@@ -2,6 +2,7 @@
 #include "window/backends/glfw_window.hpp"
 
 #include "renderer/renderer.hpp"
+#include "shader/shader.hpp"
 
 #include "key/key.hpp"
 
@@ -88,17 +89,15 @@ int main() {
     const unsigned int EBO = Renderer::createBufferObject();
     Renderer::bindElementIndices(EBO, indices, sizeof(indices), Renderer::BufferUsage::STATIC_DRAW);
 
-    const unsigned int shaders[] = {
-        Renderer::compileShader(vertexShaderSource, Renderer::ShaderType::VERTEX_SHADER),
-        Renderer::compileShader(fragmentShaderSource, Renderer::ShaderType::FRAGMENT_SHADER)
-    };
+    Shader* shader = new Shader();
 
-    const unsigned int shaderProgram = Renderer::createShaderProgram(shaders, 2);
+    shader -> compileShader(vertexShaderSource, Shader::ShaderType::VERTEX_SHADER);
+    shader -> compileShader(fragmentShaderSource, Shader::ShaderType::FRAGMENT_SHADER);
 
-    Renderer::deleteShader(shaders[0]);
-    Renderer::deleteShader(shaders[1]);
+    shader -> link();
+    shader -> use();
 
-    Renderer::useShaderProgram(shaderProgram);
+    shader -> deleteAllShaders();
 
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_ESCAPE, stopLoop);
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_W, setBackgroundWhite);

@@ -8,12 +8,6 @@
 class Renderer
 {
     public:
-        enum class ShaderType
-        {
-            VERTEX_SHADER,
-            FRAGMENT_SHADER
-        };
-
         enum class BufferUsage
         {
             STATIC_DRAW,
@@ -32,7 +26,6 @@ class Renderer
     private:
         std::unordered_map<unsigned int, VertexArrayAttributeManager*> vaoManagerMap;
 
-        static GLenum getShaderGLEnum(const ShaderType type);
         static GLenum getBufferUsageGLEnum(const BufferUsage usage);
         static GLenum getAttributeTypeGLEnum(const AttributeType type);
         static size_t getAttributeTypeSize(const AttributeType type);
@@ -54,13 +47,6 @@ class Renderer
         static void bindVertices(const unsigned int bufferObject, const float* vertices, const size_t size, const BufferUsage usage);
         static void bindElementIndices(const unsigned int bufferObject, const unsigned int* indices, const size_t size, const BufferUsage usage);
         void bindVertexArrayAttributes(const unsigned int VAO) const;
-
-        static unsigned int compileShader(const char* source, const ShaderType type);
-        static void deleteShader(const unsigned int shader);
-
-        static unsigned int createShaderProgram(const unsigned int* shaders, const int count);
-        static void useShaderProgram(const unsigned int program);
-        static void updateShaderVariable(const unsigned int program, const char* variableName, const float r, const float g, const float b, const float a);
 
         static void drawTriangles(const int offset, const size_t count);
         static void drawElements(const int offset, const size_t count, const Renderer::AttributeType type);

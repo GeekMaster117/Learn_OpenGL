@@ -4,18 +4,6 @@
 #include <iostream>
 #include <stdexcept>
 
-GLenum Renderer::getShaderGLEnum(const Renderer::ShaderType type)
-{
-    switch (type) {
-        case Renderer::ShaderType::VERTEX_SHADER:
-            return GL_VERTEX_SHADER;
-        case Renderer::ShaderType::FRAGMENT_SHADER:
-            return GL_FRAGMENT_SHADER;
-        default:
-            throw std::invalid_argument("Unknown shader type: " + std::to_string(static_cast<int>(type)));
-    }
-}
-
 GLenum Renderer::getBufferUsageGLEnum(const Renderer::BufferUsage usage)
 {
     switch (usage) {
@@ -137,62 +125,6 @@ void Renderer::bindVertexArrayAttributes(const unsigned int VAO) const
 {
     VertexArrayAttributeManager* manager = this -> getVAOManager(VAO);
     manager -> bindAttributes(VAO);
-}
-
-unsigned int Renderer::compileShader(const char* source, const Renderer::ShaderType type)
-{
-    unsigned int shader;
-    int glShaderType = Renderer::getShaderGLEnum(type);
-
-    shader = glCreateShader(glShaderType);
-    glShaderSource(shader, 1, &source, NULL);
-    glCompileShader(shader);
-
-    int success;
-    char infoLog[512];
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-    if (!success)
-    {
-        glGetShaderInfoLog(shader, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
-    }
-
-    return shader;
-}
-
-void Renderer::deleteShader(const unsigned int shader)
-{
-    glDeleteShader(shader);
-}
-
-unsigned int Renderer::createShaderProgram(const unsigned int* shaders, const int count)
-{
-    unsigned int program = glCreateProgram();
-    for (int i = 0; i < count; ++i) {
-        glAttachShader(program, shaders[i]);
-    }
-    glLinkProgram(program);
-
-    int success;
-    char infoLog[512];
-    glGetProgramiv(program, GL_LINK_STATUS, &success);
-    if (!success) {
-        glGetProgramInfoLog(program, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
-    }
-
-    return program;
-}
-
-void Renderer::useShaderProgram(const unsigned int program)
-{
-    glUseProgram(program);
-}
-
-void Renderer::updateShaderVariable(const unsigned int program, const char* variableName, const float r, const float g, const float b, const float a)
-{
-    const int variableNameLocation = glGetUniformLocation(program, variableName);
-    glUniform4f(variableNameLocation, r, g, b, a);
 }
 
 void Renderer::drawTriangles(const int offset, const size_t count)

@@ -26,6 +26,9 @@ add_library(Renderer STATIC src/renderer/renderer.cpp)
 target_include_directories(Renderer PUBLIC include)
 target_link_libraries(Renderer PRIVATE VertexArrayAttributeManager)
 
+add_library(Shader STATIC src/shader/shader.cpp)
+target_include_directories(Shader PUBLIC include)
+
 if (BUILD_TARGET STREQUAL "web")
     add_library(EmscriptenKey STATIC src/key/backends/emscripten_key.cpp)
     target_include_directories(EmscriptenKey PUBLIC include)
@@ -55,6 +58,8 @@ else()
     target_link_libraries(GLFWWindow PRIVATE Window GLFWKey OpenGLDependencies)
 
     target_link_libraries(VertexArrayAttributeManager PRIVATE OpenGLDependencies)
+
+    target_link_libraries(Shader PRIVATE OpenGLDependencies)
 endif()
 
 # Executable
@@ -67,9 +72,9 @@ target_include_directories(${APP_NAME} PUBLIC include)
 target_link_libraries(${APP_NAME} PRIVATE Window)
 
 if (BUILD_TARGET STREQUAL "web")
-    target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow Renderer)
+    target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow Renderer Shader)
 else()
-    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow Renderer)
+    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow Renderer Shader)
 endif()
 
 if (BUILD_TARGET STREQUAL "web")
