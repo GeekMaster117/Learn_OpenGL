@@ -13,8 +13,10 @@ class EmscriptenWindow: public Window
     private:
         EMSCRIPTEN_WEBGL_CONTEXT_HANDLE context;
 
+        bool firstRender = true;
         static void render_callback_wrapper(void* userData);
 
+        static void resizeCurrentContextCanvas(int* frameBufferWidth, int* frameBufferHeight);
         static bool resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData);
 
         std::map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;

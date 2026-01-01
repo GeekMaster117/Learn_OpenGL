@@ -9,6 +9,15 @@ void EmscriptenWindow::render_callback_wrapper(void* userData)
 {
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
+    if (self -> firstRender)
+    {
+        int frameBufferWidth, frameBufferHeight;
+        EmscriptenWindow::resizeCurrentContextCanvas(&frameBufferWidth, &frameBufferHeight);
+        self -> call_resize_callback(frameBufferWidth, frameBufferHeight);
+
+        self -> firstRender = false;
+    }
+
     if (self -> stopLoopFlag)
     {
         emscripten_cancel_main_loop();
@@ -18,10 +27,27 @@ void EmscriptenWindow::render_callback_wrapper(void* userData)
     self -> call_render_callback();
 }
 
+void EmscriptenWindow::resizeCurrentContextCanvas(int* frameBufferWidth, int* frameBufferHeight)
+{
+    const double devicePixelRatio = emscripten_get_device_pixel_ratio();
+
+    double cssWidth, cssHeight;
+    emscripten_get_element_css_size("#canvas", &cssWidth, &cssHeight);
+
+    *frameBufferWidth = static_cast<int>(cssWidth * devicePixelRatio);
+    *frameBufferHeight = static_cast<int>(cssHeight * devicePixelRatio);
+
+    emscripten_set_canvas_element_size("#canvas", *frameBufferWidth, *frameBufferHeight);
+}
+
 bool EmscriptenWindow::resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData)
 {
     const EmscriptenWindow* self = (EmscriptenWindow*)(userData);
-    return self -> call_resize_callback(uiEvent -> windowInnerWidth, uiEvent -> windowInnerHeight);
+
+    int *frameBufferWidth, *frameBufferHeight;
+    EmscriptenWindow::resizeCurrentContextCanvas(frameBufferWidth, frameBufferHeight);
+
+    return self -> call_resize_callback(*frameBufferWidth, *frameBufferHeight);
 }
 
 bool EmscriptenWindow::keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData)
@@ -63,12 +89,12 @@ EmscriptenWindow::EmscriptenWindow()
         throw std::runtime_error("Failed to create WebGL context.");
     }
 
+    emscripten_webgl_make_context_current(this -> context);
+
     emscripten_set_keydown_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, this, EM_TRUE, EmscriptenWindow::keydown_handler);
     emscripten_set_keyup_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, this, EM_TRUE, EmscriptenWindow::keyup_handler);
 
-    emscripten_webgl_make_context_current(this -> context);
-
-    emscripten_set_resize_callback("#canvas", NULL, EM_FALSE, EmscriptenWindow::resize_callback_wrapper);
+    emscripten_set_resize_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, this, EM_TRUE, EmscriptenWindow::resize_callback_wrapper);
 }
 
 void EmscriptenWindow::closeWindow()
