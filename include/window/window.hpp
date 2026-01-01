@@ -1,7 +1,7 @@
 #ifndef WINDOW_HPP
 #define WINDOW_HPP
 
-#include "key/key.hpp"
+#include "enums/key/key.hpp"
 
 class Window
 {

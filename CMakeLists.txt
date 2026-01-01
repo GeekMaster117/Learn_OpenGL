@@ -30,7 +30,7 @@ add_library(Shader STATIC src/shader/shader.cpp)
 target_include_directories(Shader PUBLIC include)
 
 if (BUILD_TARGET STREQUAL "web")
-    add_library(EmscriptenKey STATIC src/key/backends/emscripten_key.cpp)
+    add_library(EmscriptenKey STATIC src/enums/key/backends/emscripten_key.cpp)
     target_include_directories(EmscriptenKey PUBLIC include)
 
     add_library(EmscriptenWindow STATIC src/window/backends/emscripten_window.cpp)
@@ -49,7 +49,7 @@ else()
     target_include_directories(OpenGLDependencies PUBLIC include)
     target_link_libraries(OpenGLDependencies PRIVATE glfw)
 
-    add_library(GLFWKey STATIC src/key/backends/glfw_key.cpp)
+    add_library(GLFWKey STATIC src/enums/key/backends/glfw_key.cpp)
     target_include_directories(GLFWKey PUBLIC include)
     target_link_libraries(GLFWKey PRIVATE OpenGLDependencies)
 

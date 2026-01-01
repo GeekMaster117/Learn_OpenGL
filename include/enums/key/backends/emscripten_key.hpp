@@ -1,7 +1,7 @@
 #ifndef EMSCRIPTEN_KEY_HPP
 #define EMSCRIPTEN_KEY_HPP
 
-#include "key/key.hpp"
+#include "enums/key/key.hpp"
 
 int getEmscriptenKey(const Key key);
 

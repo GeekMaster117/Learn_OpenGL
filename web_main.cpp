@@ -4,7 +4,7 @@
 #include "renderer/renderer.hpp"
 #include "shader/shader.hpp"
 
-#include "key/key.hpp"
+#include "enums/key/key.hpp"
 
 const char* vertexShaderSource = "#version 300 es\n"
     "precision highp float;\n"

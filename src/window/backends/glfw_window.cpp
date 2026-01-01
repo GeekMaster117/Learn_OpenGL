@@ -1,6 +1,6 @@
 #include "window/backends/glfw_window.hpp"
 
-#include "key/backends/glfw_key.hpp"
+#include "enums/key/backends/glfw_key.hpp"
 
 #include <iostream>
 #include <stdexcept>

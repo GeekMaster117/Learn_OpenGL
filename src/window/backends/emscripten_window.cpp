@@ -1,6 +1,6 @@
 #include "window/backends/emscripten_window.hpp"
 
-#include "key/backends/emscripten_key.hpp"
+#include "enums/key/backends/emscripten_key.hpp"
 
 #include <iostream>
 #include <stdexcept>

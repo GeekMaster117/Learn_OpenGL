@@ -4,7 +4,7 @@
 #include "renderer/renderer.hpp"
 #include "shader/shader.hpp"
 
-#include "key/key.hpp"
+#include "enums/key/key.hpp"
 
 const char* vertexShaderSource = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
