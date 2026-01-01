@@ -4,6 +4,7 @@
 #include "renderer/renderer.hpp"
 #include "shader/shader.hpp"
 
+#include "enums/datatype/datatype.hpp"
 #include "enums/key/key.hpp"
 
 const char* vertexShaderSource = "#version 330 core\n"
@@ -44,7 +45,7 @@ float backgroundColor[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 void render()
 {
     Renderer::clearWindow(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
-    Renderer::drawElements(0, 6, Renderer::AttributeType::UNSIGNED_INT);
+    Renderer::drawElements(0, 6, Datatype::UNSIGNED_INT);
 }
 
 void resize(int width, int height)
@@ -82,8 +83,8 @@ int main() {
     Renderer::bindVertices(VBO, vertices, sizeof(vertices), Renderer::BufferUsage::STATIC_DRAW);
 
     const unsigned int VAO = renderer -> createVertexArrayObject();
-    renderer -> addVertexArrayAttribute(VAO, 0, 3, Renderer::AttributeType::FLOAT, false);
-    renderer -> addVertexArrayAttribute(VAO, 1, 3, Renderer::AttributeType::FLOAT, false);
+    renderer -> addVertexArrayAttribute(VAO, 0, 3, Datatype::FLOAT, false);
+    renderer -> addVertexArrayAttribute(VAO, 1, 3, Datatype::FLOAT, false);
     renderer -> bindVertexArrayAttributes(VAO);
 
     const unsigned int EBO = Renderer::createBufferObject();

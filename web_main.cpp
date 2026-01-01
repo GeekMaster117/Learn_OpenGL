@@ -4,6 +4,7 @@
 #include "renderer/renderer.hpp"
 #include "shader/shader.hpp"
 
+#include "enums/datatype/datatype.hpp"
 #include "enums/key/key.hpp"
 
 const char* vertexShaderSource = "#version 300 es\n"
@@ -75,8 +76,8 @@ int main() {
 
     const unsigned int VAO = renderer -> createVertexArrayObject();
 
-    renderer -> addVertexArrayAttribute(VAO, 0, 3, Renderer::AttributeType::FLOAT, false);
-    renderer -> addVertexArrayAttribute(VAO, 1, 3, Renderer::AttributeType::FLOAT, false);
+    renderer -> addVertexArrayAttribute(VAO, 0, 3, Datatype::FLOAT, false);
+    renderer -> addVertexArrayAttribute(VAO, 1, 3, Datatype::FLOAT, false);
     renderer -> bindVertexArrayAttributes(VAO);
 
     Shader* shader = new Shader();

@@ -22,9 +22,12 @@ target_include_directories(Window PUBLIC include)
 add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
 target_include_directories(VertexArrayAttributeManager PUBLIC include)
 
+add_library(Datatype STATIC src/enums/datatype/datatype.cpp)
+target_include_directories(Datatype PUBLIC include)
+
 add_library(Renderer STATIC src/renderer/renderer.cpp)
 target_include_directories(Renderer PUBLIC include)
-target_link_libraries(Renderer PRIVATE VertexArrayAttributeManager)
+target_link_libraries(Renderer PRIVATE VertexArrayAttributeManager Datatype)
 
 add_library(Shader STATIC src/shader/shader.cpp)
 target_include_directories(Shader PUBLIC include)
@@ -59,6 +62,8 @@ else()
 
     target_link_libraries(VertexArrayAttributeManager PRIVATE OpenGLDependencies)
 
+    target_link_libraries(Datatype PRIVATE OpenGLDependencies)
+
     target_link_libraries(Shader PRIVATE OpenGLDependencies)
 endif()
 
@@ -69,12 +74,12 @@ else()
     add_executable(${APP_NAME} native_main.cpp)
 endif()
 target_include_directories(${APP_NAME} PUBLIC include)
-target_link_libraries(${APP_NAME} PRIVATE Window)
+target_link_libraries(${APP_NAME} PRIVATE Window Renderer Shader Datatype)
 
 if (BUILD_TARGET STREQUAL "web")
-    target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow Renderer Shader)
+    target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)
 else()
-    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow Renderer Shader)
+    target_link_libraries(${APP_NAME} PRIVATE GLFWWindow)
 endif()
 
 if (BUILD_TARGET STREQUAL "web")

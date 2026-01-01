@@ -2,6 +2,7 @@
 #define RENDERER_HPP
 
 #include "renderer/backend_services/vertex_array_attribute_manager.hpp"
+#include "enums/datatype/datatype.hpp"
 
 #include <unordered_map>
 
@@ -14,21 +15,10 @@ class Renderer
             DYNAMIC_DRAW
         };
 
-        enum class AttributeType
-        {
-            FLOAT,
-            INT,
-            UNSIGNED_INT,
-            BYTE,
-            UNSIGNED_BYTE
-        };
-
     private:
         std::unordered_map<unsigned int, VertexArrayAttributeManager*> vaoManagerMap;
 
         static GLenum getBufferUsageGLEnum(const BufferUsage usage);
-        static GLenum getAttributeTypeGLEnum(const AttributeType type);
-        static size_t getAttributeTypeSize(const AttributeType type);
 
         void createVAOManager(const unsigned int VAO);
         VertexArrayAttributeManager* getVAOManager(const unsigned int VAO) const;
@@ -42,14 +32,14 @@ class Renderer
         static unsigned int createBufferObject();
 
         unsigned int createVertexArrayObject();
-        void addVertexArrayAttribute(const unsigned int VAO, const int index, const size_t size, const AttributeType type, const bool normalised);
+        void addVertexArrayAttribute(const unsigned int VAO, const int index, const size_t size, const Datatype type, const bool normalised);
 
         static void bindVertices(const unsigned int bufferObject, const float* vertices, const size_t size, const BufferUsage usage);
         static void bindElementIndices(const unsigned int bufferObject, const unsigned int* indices, const size_t size, const BufferUsage usage);
         void bindVertexArrayAttributes(const unsigned int VAO) const;
 
         static void drawTriangles(const int offset, const size_t count);
-        static void drawElements(const int offset, const size_t count, const Renderer::AttributeType type);
+        static void drawElements(const int offset, const size_t count, const Datatype type);
 };
 
 #endif

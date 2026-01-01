@@ -16,42 +16,6 @@ GLenum Renderer::getBufferUsageGLEnum(const Renderer::BufferUsage usage)
     }
 }
 
-GLenum Renderer::getAttributeTypeGLEnum(const Renderer::AttributeType type)
-{
-    switch (type) {
-        case Renderer::AttributeType::FLOAT:
-            return GL_FLOAT;
-        case Renderer::AttributeType::INT:
-            return GL_INT;
-        case Renderer::AttributeType::UNSIGNED_INT:
-            return GL_UNSIGNED_INT;
-        case Renderer::AttributeType::BYTE:
-            return GL_BYTE;
-        case Renderer::AttributeType::UNSIGNED_BYTE:
-            return GL_UNSIGNED_BYTE;
-        default:
-            throw std::invalid_argument("Unknown attribute type: " + std::to_string(static_cast<int>(type)));
-    }
-}
-
-size_t Renderer::getAttributeTypeSize(const Renderer::AttributeType type)
-{
-    switch (type) {
-        case Renderer::AttributeType::FLOAT:
-            return sizeof(float);
-        case Renderer::AttributeType::INT:
-            return sizeof(int);
-        case Renderer::AttributeType::UNSIGNED_INT:
-            return sizeof(unsigned int);
-        case Renderer::AttributeType::BYTE:
-            return sizeof(char);
-        case Renderer::AttributeType::UNSIGNED_BYTE:
-            return sizeof(unsigned char);
-        default:
-            throw std::invalid_argument("Unknown attribute type: " + std::to_string(static_cast<int>(type)));
-    }
-}
-
 void Renderer::createVAOManager(const unsigned int VAO)
 {
     this -> vaoManagerMap[VAO] = new VertexArrayAttributeManager();
@@ -96,12 +60,12 @@ unsigned int Renderer::createVertexArrayObject()
     return vao;
 }
 
-void Renderer::addVertexArrayAttribute(const unsigned int VAO, const int index, const size_t size, const AttributeType type, const bool normalised)
+void Renderer::addVertexArrayAttribute(const unsigned int VAO, const int index, const size_t size, const Datatype type, const bool normalised)
 {
     VertexArrayAttributeManager::VertexArrayAttribute attribute = {
         index,
         size,
-        getAttributeTypeGLEnum(type),
+        getDatatypeGLenum(type),
         static_cast<GLboolean>(normalised)
     };
 
@@ -132,7 +96,7 @@ void Renderer::drawTriangles(const int offset, const size_t count)
     glDrawArrays(GL_TRIANGLES, offset, static_cast<GLsizei>(count));
 }
 
-void Renderer::drawElements(const int offset, const size_t count, const Renderer::AttributeType type)
+void Renderer::drawElements(const int offset, const size_t count, const Datatype type)
 {
-    glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(count), getAttributeTypeGLEnum(type), reinterpret_cast<void*>(offset * getAttributeTypeSize(type)));
+    glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(count), getDatatypeGLenum(type), reinterpret_cast<void*>(offset * getDatatypeSize(type)));
 }
