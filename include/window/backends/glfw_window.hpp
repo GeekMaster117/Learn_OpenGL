@@ -5,7 +5,7 @@
 
 #include "dependencies/opengl_dependencies.hpp"
 
-#include <map>
+#include <unordered_map>
 #include <utility>
 
 class GLFWWindow: public Window
@@ -14,7 +14,7 @@ class GLFWWindow: public Window
         GLFWwindow* window;
         static void resize_callback_wrapper(GLFWwindow* window, int width, int height);
 
-        std::map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;
+        std::unordered_map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;
         static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
 
         double last_frame_time = 0.0f;

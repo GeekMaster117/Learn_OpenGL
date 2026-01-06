@@ -23,7 +23,7 @@ void GLFWWindow::key_callback(GLFWwindow* window, int key, int scancode, int act
 
     GLFWWindow* self = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
 
-    std::pair<Window::KeyEvent, int> key_pair = std::make_pair(event_type, key);
+    const std::pair<Window::KeyEvent, int> key_pair = std::make_pair(event_type, key);
     if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
     {
         self -> keyevent_callbacks[key_pair]();

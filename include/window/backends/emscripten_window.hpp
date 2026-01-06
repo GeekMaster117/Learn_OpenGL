@@ -3,7 +3,7 @@
 
 #include "dependencies/webgl_dependencies.hpp"
 
-#include <map>
+#include <unordered_map>
 #include <utility>
 
 #include "window/window.hpp"
@@ -19,7 +19,7 @@ class EmscriptenWindow: public Window
         static void resizeCurrentContextCanvas(int* frameBufferWidth, int* frameBufferHeight);
         static bool resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData);
 
-        std::map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;
+        std::unordered_map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;
         static bool keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
         static bool keyup_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
 
