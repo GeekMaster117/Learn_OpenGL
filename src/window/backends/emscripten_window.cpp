@@ -50,14 +50,19 @@ bool EmscriptenWindow::resize_callback_wrapper(int eventType, const EmscriptenUi
     return self -> call_resize_callback(*frameBufferWidth, *frameBufferHeight);
 }
 
+unsigned int EmscriptenWindow::makeKey(Window::KeyEvent event, int keycode)
+{
+    return (static_cast<unsigned int>(event) << 16) | static_cast<unsigned int>(keycode);
+}
+
 bool EmscriptenWindow::keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData)
 {   
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    const std::pair<Window::KeyEvent, char> key_pair = std::make_pair(Window::KeyEvent::KeyDown, keyEvent -> keyCode);
-    if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
+    const unsigned int callbacksKey = EmscriptenWindow::makeKey(Window::KeyEvent::KeyDown, keyEvent -> keyCode);
+    if (self -> keyevent_callbacks.find(callbacksKey) != self -> keyevent_callbacks.end())
     {
-        self -> keyevent_callbacks[key_pair]();
+        self -> keyevent_callbacks[callbacksKey]();
     }
 
     return EM_TRUE;
@@ -67,10 +72,10 @@ bool EmscriptenWindow::keyup_handler(int eventType, const EmscriptenKeyboardEven
 {
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    const std::pair<Window::KeyEvent, int> key_pair = std::make_pair(Window::KeyEvent::KeyUp, keyEvent -> keyCode);
-    if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
+    const unsigned int callbacksKey = EmscriptenWindow::makeKey(Window::KeyEvent::KeyUp, keyEvent -> keyCode);
+    if (self -> keyevent_callbacks.find(callbacksKey) != self -> keyevent_callbacks.end())
     {
-        self -> keyevent_callbacks[key_pair]();
+        self -> keyevent_callbacks[callbacksKey]();
     }
 
     return EM_TRUE;
@@ -117,5 +122,5 @@ void EmscriptenWindow::set_main_loop()
 
 void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)())
 {
-    this -> keyevent_callbacks[std::make_pair(event, getEmscriptenKey(key))] = callback;
+    this -> keyevent_callbacks[EmscriptenWindow::makeKey(event, getEmscriptenKey(key))] = callback;
 }

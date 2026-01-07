@@ -11,6 +11,11 @@ void GLFWWindow::resize_callback_wrapper(GLFWwindow* window, int width, int heig
     self -> call_resize_callback(width, height);
 }
 
+unsigned int GLFWWindow::makeKey(Window::KeyEvent event, int keycode)
+{
+    return (static_cast<unsigned int>(event) << 16) | static_cast<unsigned int>(keycode);
+}
+
 void GLFWWindow::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
     Window::KeyEvent event_type;
@@ -23,11 +28,9 @@ void GLFWWindow::key_callback(GLFWwindow* window, int key, int scancode, int act
 
     GLFWWindow* self = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
 
-    const std::pair<Window::KeyEvent, int> key_pair = std::make_pair(event_type, key);
-    if (self -> keyevent_callbacks.find(key_pair) != self -> keyevent_callbacks.end())
-    {
-        self -> keyevent_callbacks[key_pair]();
-    }
+    const unsigned int callbacksKey = GLFWWindow::makeKey(event_type, key);
+    if (self -> keyevent_callbacks.find(callbacksKey) != self -> keyevent_callbacks.end())
+        self -> keyevent_callbacks[callbacksKey]();
 }
 
 GLFWWindow::GLFWWindow(const int width, const int height, const char* title)
@@ -98,5 +101,5 @@ void GLFWWindow::set_main_loop()
 
 void GLFWWindow::add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)())
 {
-    this -> keyevent_callbacks[std::make_pair(event, getGLFWKey(key))] = callback;
+    this -> keyevent_callbacks[GLFWWindow::makeKey(event, getGLFWKey(key))] = callback;
 }

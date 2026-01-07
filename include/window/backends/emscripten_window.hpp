@@ -1,12 +1,11 @@
 #ifndef EMSCRIPTEN_WINDOW_HPP
 #define EMSCRIPTEN_WINDOW_HPP
 
+#include "window/window.hpp"
+
 #include "dependencies/webgl_dependencies.hpp"
 
 #include <unordered_map>
-#include <utility>
-
-#include "window/window.hpp"
 
 class EmscriptenWindow: public Window
 {
@@ -19,7 +18,8 @@ class EmscriptenWindow: public Window
         static void resizeCurrentContextCanvas(int* frameBufferWidth, int* frameBufferHeight);
         static bool resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData);
 
-        std::unordered_map<std::pair<Window::KeyEvent, int>, void (*)()> keyevent_callbacks;
+        static unsigned int makeKey(Window::KeyEvent event, int keycode);
+        std::unordered_map<unsigned int, void (*)()> keyevent_callbacks;
         static bool keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
         static bool keyup_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
 
