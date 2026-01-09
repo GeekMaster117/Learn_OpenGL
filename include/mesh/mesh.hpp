@@ -11,12 +11,18 @@ class Mesh
         float* vertices = nullptr;
         size_t size;
 
+        VertexArrayAttributeManager vaoManager;
+
     public:
         Mesh();
         ~Mesh();
 
         void setVertices(float* vertices, size_t size);
         void removeVertices();
+
+        void addVertexArrayAttribute(const int index, const size_t size, const Datatype type, const bool normalised);
+
+        void bindMesh() const;
 };
 
 #endif
