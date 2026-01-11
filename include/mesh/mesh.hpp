@@ -2,25 +2,26 @@
 #define MESH_HPP
 
 #include "mesh/mesh_services/vertex_array_attribute_manager.hpp"
+#include "enums/buffer/buffer.hpp"
 
 class Mesh
 {
     private:
         GLuint VBO;
         GLuint VAO;
-        float* vertices = nullptr;
-        size_t size;
+        GLuint EBO;
 
         VertexArrayAttributeManager vaoManager;
 
     public:
         Mesh();
-        ~Mesh();
 
-        void setVertices(float* vertices, size_t size);
-        void removeVertices();
+        void destroy();
+
+        void setBufferData(const void* vertices, const size_t count, BufferTarget target, BufferUsage usage);
 
         void addVertexArrayAttribute(const int index, const size_t size, const Datatype type, const bool normalised);
+        void setupVertexArrayAttributes();
 
         void bindMesh() const;
 };

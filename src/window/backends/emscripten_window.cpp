@@ -50,7 +50,7 @@ bool EmscriptenWindow::resize_callback_wrapper(int eventType, const EmscriptenUi
     return self -> call_resize_callback(*frameBufferWidth, *frameBufferHeight);
 }
 
-unsigned int EmscriptenWindow::makeKey(Window::KeyEvent event, int keycode)
+unsigned int EmscriptenWindow::makeKeyeventCallbacksKey(Window::KeyEvent event, int keycode)
 {
     return (static_cast<unsigned int>(event) << 16) | static_cast<unsigned int>(keycode);
 }
@@ -59,11 +59,9 @@ bool EmscriptenWindow::keydown_handler(int eventType, const EmscriptenKeyboardEv
 {   
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    const unsigned int callbacksKey = EmscriptenWindow::makeKey(Window::KeyEvent::KeyDown, keyEvent -> keyCode);
+    const unsigned int callbacksKey = EmscriptenWindow::makeKeyeventCallbacksKey(Window::KeyEvent::KeyDown, keyEvent -> keyCode);
     if (self -> keyevent_callbacks.find(callbacksKey) != self -> keyevent_callbacks.end())
-    {
         self -> keyevent_callbacks[callbacksKey]();
-    }
 
     return EM_TRUE;
 }
@@ -72,11 +70,9 @@ bool EmscriptenWindow::keyup_handler(int eventType, const EmscriptenKeyboardEven
 {
     EmscriptenWindow* self = (EmscriptenWindow*)(userData);
 
-    const unsigned int callbacksKey = EmscriptenWindow::makeKey(Window::KeyEvent::KeyUp, keyEvent -> keyCode);
+    const unsigned int callbacksKey = EmscriptenWindow::makeKeyeventCallbacksKey(Window::KeyEvent::KeyUp, keyEvent -> keyCode);
     if (self -> keyevent_callbacks.find(callbacksKey) != self -> keyevent_callbacks.end())
-    {
         self -> keyevent_callbacks[callbacksKey]();
-    }
 
     return EM_TRUE;
 }
@@ -122,5 +118,5 @@ void EmscriptenWindow::set_main_loop()
 
 void EmscriptenWindow::add_keyevent_callback(Window::KeyEvent event, Key key, void (*callback)())
 {
-    this -> keyevent_callbacks[EmscriptenWindow::makeKey(event, getEmscriptenKey(key))] = callback;
+    this -> keyevent_callbacks[EmscriptenWindow::makeKeyeventCallbacksKey(event, getEmscriptenKey(key))] = callback;
 }

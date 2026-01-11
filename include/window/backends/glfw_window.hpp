@@ -13,7 +13,7 @@ class GLFWWindow: public Window
         GLFWwindow* window;
         static void resize_callback_wrapper(GLFWwindow* window, int width, int height);
 
-        static unsigned int makeKey(Window::KeyEvent event, int keycode);
+        static unsigned int makeKeyeventCallbacksKey(Window::KeyEvent event, int keycode);
         std::unordered_map<unsigned int, void (*)()> keyevent_callbacks;
         static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
 

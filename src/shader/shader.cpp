@@ -1,5 +1,7 @@
 #include "shader/shader.hpp"
 
+#include "state/state.hpp"
+
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -66,7 +68,7 @@ void Shader::link()
 
 void Shader::use()
 {
-    glUseProgram(this -> shaderProgramId);
+    State::bindShaderProgram(this -> shaderProgramId);
 }
 
 void Shader::setBool(const std::string &name, bool value) const

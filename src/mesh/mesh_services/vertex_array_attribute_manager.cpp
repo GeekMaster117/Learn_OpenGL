@@ -1,5 +1,7 @@
 #include "mesh/mesh_services/vertex_array_attribute_manager.hpp"
 
+#include "state/state.hpp"
+
 #include <string>
 #include <stdexcept>
 #include <unordered_set>
@@ -36,9 +38,9 @@ void VertexArrayAttributeManager::upsertVertexArrayAttributes(const VertexArrayA
     }
 }
 
-void VertexArrayAttributeManager::bindAttributes(const unsigned int VAO) const
+void VertexArrayAttributeManager::setupVertexArrayAttributes(const unsigned int VAO)
 {
-    glBindVertexArray(VAO);
+    State::bindVertexArray(VAO);
 
     size_t currentOffset = 0;
     for (const auto& attribute : this -> attributes)

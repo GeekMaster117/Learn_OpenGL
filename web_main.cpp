@@ -1,11 +1,13 @@
 #include "window/window.hpp"
 #include "window/backends/emscripten_window.hpp"
 
-#include "renderer/renderer.hpp"
-#include "shader/shader.hpp"
-
+#include "enums/buffer/buffer.hpp"
 #include "enums/datatype/datatype.hpp"
 #include "enums/key/key.hpp"
+
+#include "mesh/mesh.hpp"
+#include "renderer/renderer.hpp"
+#include "shader/shader.hpp"
 
 const char* vertexShaderSource = "#version 300 es\n"
     "precision highp float;\n"
@@ -69,31 +71,30 @@ int main() {
     window -> set_resize_callback(resize);
     window -> set_render_callback(render);
 
-    Renderer* renderer = new Renderer();
+    Mesh mesh = Mesh();
 
-    const unsigned int VBO = Renderer::createBufferObject();
-    Renderer::bindVertices(VBO, vertices, sizeof(vertices), Renderer::BufferUsage::DYNAMIC_DRAW);
+    mesh.setBufferData(vertices, sizeof(vertices), BufferTarget::ARRAY_BUFFER, BufferUsage::STATIC_DRAW);
 
-    const unsigned int VAO = renderer -> createVertexArrayObject();
+    mesh.addVertexArrayAttribute(0, 3, Datatype::FLOAT, false);
+    mesh.addVertexArrayAttribute(1, 3, Datatype::FLOAT, false);
+    mesh.setupVertexArrayAttributes();
 
-    renderer -> addVertexArrayAttribute(VAO, 0, 3, Datatype::FLOAT, false);
-    renderer -> addVertexArrayAttribute(VAO, 1, 3, Datatype::FLOAT, false);
-    renderer -> bindVertexArrayAttributes(VAO);
+    Shader shader = Shader();
 
-    Shader* shader = new Shader();
+    shader.compileShader(vertexShaderSource, Shader::ShaderType::VERTEX_SHADER);
+    shader.compileShader(fragmentShaderSource, Shader::ShaderType::FRAGMENT_SHADER);
 
-    shader -> compileShader(vertexShaderSource, Shader::ShaderType::VERTEX_SHADER);
-    shader -> compileShader(fragmentShaderSource, Shader::ShaderType::FRAGMENT_SHADER);
+    shader.link();
+    shader.use();
 
-    shader -> link();
-    shader -> use();
-
-    shader -> deleteAllShaders();
+    shader.deleteAllShaders();
 
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_W, setBackgroundWhite);
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_B, setBackgroundBlack);
 
     window -> set_main_loop();
+
+    mesh.destroy();
 
     return 0;
 }

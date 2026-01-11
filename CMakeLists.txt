@@ -6,6 +6,17 @@ include(FetchContent)
 set(BUILD_TARGET "native" CACHE STRING "Build target: native or web")
 set_property(CACHE BUILD_TARGET PROPERTY STRINGS native web)
 
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+    add_compile_options(
+        -g3
+        -O0
+        -fno-omit-frame-pointer
+        -fno-inline
+        -Wall
+        -Wextra
+    )
+endif()
+
 message(STATUS "Build target = ${BUILD_TARGET}")
 
 if (BUILD_TARGET STREQUAL "web")
@@ -19,18 +30,30 @@ endif()
 add_library(Window STATIC src/window/window.cpp)
 target_include_directories(Window PUBLIC include)
 
-add_library(VertexArrayAttributeManager STATIC src/renderer/backend_services/vertex_array_attribute_manager.cpp)
-target_include_directories(VertexArrayAttributeManager PUBLIC include)
+add_library(State STATIC src/state/state.cpp)
+target_include_directories(State PUBLIC include)
 
 add_library(Datatype STATIC src/enums/datatype/datatype.cpp)
 target_include_directories(Datatype PUBLIC include)
 
+add_library(Buffer STATIC src/enums/buffer/buffer.cpp)
+target_include_directories(Buffer PUBLIC include)
+
+add_library(VertexArrayAttributeManager STATIC src/mesh/mesh_services/vertex_array_attribute_manager.cpp)
+target_include_directories(VertexArrayAttributeManager PUBLIC include)
+target_link_libraries(VertexArrayAttributeManager PRIVATE State Datatype)
+
+add_library(Mesh STATIC src/mesh/mesh.cpp)
+target_include_directories(Mesh PUBLIC include)
+target_link_libraries(Mesh PRIVATE State Buffer Datatype VertexArrayAttributeManager)
+
 add_library(Renderer STATIC src/renderer/renderer.cpp)
 target_include_directories(Renderer PUBLIC include)
-target_link_libraries(Renderer PRIVATE VertexArrayAttributeManager Datatype)
+target_link_libraries(Renderer PRIVATE Datatype)
 
 add_library(Shader STATIC src/shader/shader.cpp)
 target_include_directories(Shader PUBLIC include)
+target_link_libraries(Shader PRIVATE State)
 
 if (BUILD_TARGET STREQUAL "web")
     add_library(EmscriptenKey STATIC src/enums/key/backends/emscripten_key.cpp)
@@ -60,9 +83,13 @@ else()
     target_include_directories(GLFWWindow PUBLIC include)
     target_link_libraries(GLFWWindow PRIVATE Window GLFWKey OpenGLDependencies)
 
-    target_link_libraries(VertexArrayAttributeManager PRIVATE OpenGLDependencies)
+    target_link_libraries(State PRIVATE OpenGLDependencies)
 
     target_link_libraries(Datatype PRIVATE OpenGLDependencies)
+
+    target_link_libraries(Buffer PRIVATE OpenGLDependencies)
+
+    target_link_libraries(VertexArrayAttributeManager PRIVATE OpenGLDependencies)
 
     target_link_libraries(Shader PRIVATE OpenGLDependencies)
 endif()
@@ -74,7 +101,7 @@ else()
     add_executable(${APP_NAME} native_main.cpp)
 endif()
 target_include_directories(${APP_NAME} PUBLIC include)
-target_link_libraries(${APP_NAME} PRIVATE Window Renderer Shader Datatype)
+target_link_libraries(${APP_NAME} PRIVATE Window Buffer Datatype Mesh Renderer Shader)
 
 if (BUILD_TARGET STREQUAL "web")
     target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)

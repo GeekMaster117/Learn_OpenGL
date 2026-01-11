@@ -17,7 +17,7 @@ GLenum getDatatypeGLenum(const Datatype type)
         case Datatype::UNSIGNED_BYTE:
             return GL_UNSIGNED_BYTE;
         default:
-            throw std::invalid_argument("Unknown datatype: " + std::to_string(static_cast<int>(type)));
+            throw std::invalid_argument("Unknown Datatype: " + std::to_string(static_cast<int>(type)));
     }
 }
 
@@ -35,6 +35,6 @@ size_t getDatatypeSize(const Datatype type)
         case Datatype::UNSIGNED_BYTE:
             return sizeof(unsigned char);
         default:
-            throw std::invalid_argument("Unknown datatype: " + std::to_string(static_cast<int>(type)));
+            throw std::invalid_argument("Unknown Datatype: " + std::to_string(static_cast<int>(type)));
     }
 }

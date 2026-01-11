@@ -18,7 +18,7 @@ class EmscriptenWindow: public Window
         static void resizeCurrentContextCanvas(int* frameBufferWidth, int* frameBufferHeight);
         static bool resize_callback_wrapper(int eventType, const EmscriptenUiEvent* uiEvent, void* userData);
 
-        static unsigned int makeKey(Window::KeyEvent event, int keycode);
+        static unsigned int makeKeyeventCallbacksKey(Window::KeyEvent event, int keycode);
         std::unordered_map<unsigned int, void (*)()> keyevent_callbacks;
         static bool keydown_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);
         static bool keyup_handler(int eventType, const EmscriptenKeyboardEvent* keyEvent, void* userData);

@@ -4,34 +4,6 @@
 #include <iostream>
 #include <stdexcept>
 
-GLenum Renderer::getBufferUsageGLEnum(const Renderer::BufferUsage usage)
-{
-    switch (usage) {
-        case Renderer::BufferUsage::STATIC_DRAW:
-            return GL_STATIC_DRAW;
-        case Renderer::BufferUsage::DYNAMIC_DRAW:
-            return GL_DYNAMIC_DRAW;
-        default:
-            throw std::invalid_argument("Unknown buffer usage: " + std::to_string(static_cast<int>(usage)));
-    }
-}
-
-void Renderer::createVAOManager(const unsigned int VAO)
-{
-    this -> vaoManagerMap[VAO] = new VertexArrayAttributeManager();
-}
-
-VertexArrayAttributeManager* Renderer::getVAOManager(const unsigned int VAO) const
-{
-    const auto it = this -> vaoManagerMap.find(VAO);
-    if (it != this -> vaoManagerMap.end())
-        return it -> second;
-    else
-        throw std::invalid_argument("VAO Manager not found for VAO: " + std::to_string(VAO));
-}
-
-Renderer::Renderer() {}
-
 void Renderer::clearWindow(const float r, const float g, const float b, const float a)
 {
     glClearColor(r, g, b, a);
@@ -41,54 +13,6 @@ void Renderer::clearWindow(const float r, const float g, const float b, const fl
 void Renderer::setViewport(const int x, const int y, const int width, const int height)
 {
     glViewport(x, y, width, height);
-}
-
-unsigned int Renderer::createBufferObject()
-{
-    unsigned int bufferObject;
-    glGenBuffers(1, &bufferObject);
-    return bufferObject;
-}
-
-unsigned int Renderer::createVertexArrayObject()
-{
-    unsigned int vao;
-    glGenVertexArrays(1, &vao);
-
-    this -> createVAOManager(vao);
-
-    return vao;
-}
-
-void Renderer::addVertexArrayAttribute(const unsigned int VAO, const int index, const size_t size, const Datatype type, const bool normalised)
-{
-    VertexArrayAttributeManager::VertexArrayAttribute attribute = {
-        index,
-        size,
-        getDatatypeGLenum(type),
-        static_cast<GLboolean>(normalised)
-    };
-
-    VertexArrayAttributeManager* manager = this -> getVAOManager(VAO);
-    manager -> upsertVertexArrayAttributes(&attribute, 1);
-}
-
-void Renderer::bindVertices(const unsigned int bufferObject, const float* vertices, const size_t size, const Renderer::BufferUsage usage)
-{
-    glBindBuffer(GL_ARRAY_BUFFER, bufferObject);
-    glBufferData(GL_ARRAY_BUFFER, size, vertices, Renderer::getBufferUsageGLEnum(usage));
-}
-
-void Renderer::bindElementIndices(const unsigned int bufferObject, const unsigned int* indices, const size_t size, const Renderer::BufferUsage usage)
-{
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, bufferObject);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, size, indices, Renderer::getBufferUsageGLEnum(usage));
-}
-
-void Renderer::bindVertexArrayAttributes(const unsigned int VAO) const
-{
-    VertexArrayAttributeManager* manager = this -> getVAOManager(VAO);
-    manager -> bindAttributes(VAO);
 }
 
 void Renderer::drawTriangles(const int offset, const size_t count)

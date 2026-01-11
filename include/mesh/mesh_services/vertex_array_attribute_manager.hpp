@@ -35,7 +35,7 @@ class VertexArrayAttributeManager {
 
         void upsertVertexArrayAttributes(const VertexArrayAttributeManager::VertexArrayAttribute* attributes, const size_t attributesSize);
 
-        void bindAttributes(const unsigned int VAO) const;
+        void setupVertexArrayAttributes(const unsigned int VAO);
 };
 
 #endif
