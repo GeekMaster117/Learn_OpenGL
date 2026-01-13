@@ -1,9 +1,5 @@
 #include "renderer/renderer.hpp"
 
-#include <string>
-#include <iostream>
-#include <stdexcept>
-
 void Renderer::clearWindow(const float r, const float g, const float b, const float a)
 {
     glClearColor(r, g, b, a);

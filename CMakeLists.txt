@@ -43,13 +43,17 @@ add_library(VertexArrayAttributeManager STATIC src/mesh/mesh_services/vertex_arr
 target_include_directories(VertexArrayAttributeManager PUBLIC include)
 target_link_libraries(VertexArrayAttributeManager PRIVATE State Datatype)
 
-add_library(Mesh STATIC src/mesh/mesh.cpp)
-target_include_directories(Mesh PUBLIC include)
-target_link_libraries(Mesh PRIVATE State Buffer Datatype VertexArrayAttributeManager)
-
 add_library(Renderer STATIC src/renderer/renderer.cpp)
 target_include_directories(Renderer PUBLIC include)
 target_link_libraries(Renderer PRIVATE Datatype)
+
+add_library(Mesh STATIC src/mesh/mesh.cpp)
+target_include_directories(Mesh PUBLIC include)
+target_link_libraries(Mesh PRIVATE State Buffer VertexArrayAttributeManager)
+
+add_library(MeshRenderer STATIC src/mesh/mesh_renderer.cpp)
+target_include_directories(MeshRenderer PUBLIC include)
+target_link_libraries(MeshRenderer PRIVATE Renderer Mesh Shader)
 
 add_library(Shader STATIC src/shader/shader.cpp)
 target_include_directories(Shader PUBLIC include)
@@ -101,7 +105,7 @@ else()
     add_executable(${APP_NAME} native_main.cpp)
 endif()
 target_include_directories(${APP_NAME} PUBLIC include)
-target_link_libraries(${APP_NAME} PRIVATE Window Buffer Datatype Mesh Renderer Shader)
+target_link_libraries(${APP_NAME} PRIVATE Renderer MeshRenderer)
 
 if (BUILD_TARGET STREQUAL "web")
     target_link_libraries(${APP_NAME} PRIVATE EmscriptenWindow)

@@ -3,6 +3,7 @@
 
 enum class Drawmode
 {
+    None,
     INDEXED,
     NON_INDEXED
 };

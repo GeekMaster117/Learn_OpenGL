@@ -1,6 +1,5 @@
 #include "mesh/mesh.hpp"
 
-#include "enums/datatype/datatype.hpp"
 #include "state/state.hpp"
 
 #include <string>
@@ -67,8 +66,6 @@ void Mesh::setupVertexArrayAttributes()
 void Mesh::bindMesh() const
 {
     State::bindVertexArray(this -> VAO);
-    State::bindArrayBuffer(this -> VBO);
-    State::bindElementArrayBuffer(this -> EBO);
 }
 
 Datatype Mesh::getIndicesDatatype() const

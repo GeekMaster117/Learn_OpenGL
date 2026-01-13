@@ -9,12 +9,14 @@
 
 enum class BufferTarget
 {
+    None,
     ARRAY_BUFFER,
     ELEMENT_ARRAY_BUFFER
 };
 
 enum class BufferUsage
 {
+    None,
     STATIC_DRAW,
     DYNAMIC_DRAW
 };

@@ -2,7 +2,6 @@
 
 #include "enums/key/backends/emscripten_key.hpp"
 
-#include <iostream>
 #include <stdexcept>
 
 void EmscriptenWindow::render_callback_wrapper(void* userData)

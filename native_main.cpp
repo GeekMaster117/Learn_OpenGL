@@ -1,13 +1,7 @@
-#include "window/window.hpp"
 #include "window/backends/glfw_window.hpp"
 
-#include "enums/buffer/buffer.hpp"
-#include "enums/datatype/datatype.hpp"
-#include "enums/key/key.hpp"
-
-#include "mesh/mesh.hpp"
 #include "renderer/renderer.hpp"
-#include "shader/shader.hpp"
+#include "mesh/mesh_renderer.hpp"
 
 const char* vertexShaderSource = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
@@ -42,12 +36,14 @@ const unsigned int indices[] = {
 };
 
 Window* window;
+MeshRenderer meshRenderer;
+
 float backgroundColor[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 
 void render()
 {
     Renderer::clearWindow(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
-    Renderer::drawElements(0, 6, Datatype::UNSIGNED_INT);
+    meshRenderer.render(Drawmode::INDEXED);
 }
 
 void resize(int width, int height)
@@ -81,13 +77,13 @@ int main() {
 
     Mesh mesh = Mesh();
 
-    mesh.setBufferData(vertices, sizeof(vertices), BufferTarget::ARRAY_BUFFER, BufferUsage::STATIC_DRAW);
+    mesh.setBufferData(vertices, Datatype::FLOAT, sizeof(vertices), BufferTarget::ARRAY_BUFFER, BufferUsage::STATIC_DRAW);
 
     mesh.addVertexArrayAttribute(0, 3, Datatype::FLOAT, false);
     mesh.addVertexArrayAttribute(1, 3, Datatype::FLOAT, false);
     mesh.setupVertexArrayAttributes();
 
-    mesh.setBufferData(indices, sizeof(indices), BufferTarget::ELEMENT_ARRAY_BUFFER, BufferUsage::STATIC_DRAW);
+    mesh.setBufferData(indices, Datatype::UNSIGNED_INT, sizeof(indices), BufferTarget::ELEMENT_ARRAY_BUFFER, BufferUsage::STATIC_DRAW);
 
     Shader shader = Shader();
 
@@ -95,9 +91,10 @@ int main() {
     shader.compileShader(fragmentShaderSource, Shader::ShaderType::FRAGMENT_SHADER);
 
     shader.link();
-    shader.use();
 
     shader.deleteAllShaders();
+
+    meshRenderer = MeshRenderer(&mesh, &shader);
 
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_ESCAPE, stopLoop);
     window -> add_keyevent_callback(Window::KeyEvent::KeyDown, Key::KEY_W, setBackgroundWhite);

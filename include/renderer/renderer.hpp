@@ -3,8 +3,6 @@
 
 #include "enums/datatype/datatype.hpp"
 
-#include <unordered_map>
-
 class Renderer
 {
     public:

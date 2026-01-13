@@ -9,6 +9,7 @@
 
 enum class Datatype
 {
+    None,
     FLOAT,
     INT,
     UNSIGNED_INT,

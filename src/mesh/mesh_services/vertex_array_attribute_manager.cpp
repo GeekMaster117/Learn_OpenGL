@@ -4,7 +4,6 @@
 
 #include <string>
 #include <stdexcept>
-#include <unordered_set>
 
 VertexArrayAttributeManager::VertexArrayAttributeManager() {}
 

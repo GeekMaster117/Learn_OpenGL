@@ -13,9 +13,9 @@ class Mesh
 
         VertexArrayAttributeManager vaoManager;
 
-        Datatype indicesDatatype;
-        size_t arrayBufferCount;
-        size_t elementArrayBufferCount;
+        Datatype indicesDatatype = Datatype::None;
+        size_t arrayBufferCount = 0;
+        size_t elementArrayBufferCount = 0;
 
     public:
         Mesh();

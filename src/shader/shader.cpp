@@ -2,8 +2,6 @@
 
 #include "state/state.hpp"
 
-#include <fstream>
-#include <sstream>
 #include <iostream>
 
 GLenum Shader::getShaderGLEnum(const Shader::ShaderType type)

@@ -3,6 +3,7 @@
 
 enum class Key
 {
+    None,
     KEY_W,
     KEY_A,
     KEY_S,
