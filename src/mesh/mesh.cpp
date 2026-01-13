@@ -20,7 +20,7 @@ void Mesh::destroy()
     glDeleteVertexArrays(1, &(this -> VAO));
 }
 
-void Mesh::setBufferData(const void* vertices, const size_t count, BufferTarget target, BufferUsage usage)
+void Mesh::setBufferData(const void* vertices, const Datatype datatype, const size_t count, const BufferTarget target, const BufferUsage usage)
 {
     State::bindVertexArray(this -> VAO);
     
@@ -33,10 +33,18 @@ void Mesh::setBufferData(const void* vertices, const size_t count, BufferTarget 
 
     glBufferData(
         getBufferTargetGLenum(target),
-        count * sizeof(float),
+        count * getDatatypeSize(datatype),
         vertices,
         getBufferUsageGLenum(usage)
     );
+
+    if (target == BufferTarget::ARRAY_BUFFER)
+        this -> arrayBufferCount = count;
+    else
+    {
+        this -> indicesDatatype = datatype;
+        this -> elementArrayBufferCount = count;
+    }
 }
 
 void Mesh::addVertexArrayAttribute(const int index, const size_t size, const Datatype type, const bool normalised)
@@ -60,4 +68,20 @@ void Mesh::bindMesh() const
 {
     State::bindVertexArray(this -> VAO);
     State::bindArrayBuffer(this -> VBO);
+    State::bindElementArrayBuffer(this -> EBO);
+}
+
+Datatype Mesh::getIndicesDatatype() const
+{
+    return this -> indicesDatatype;
+}
+
+size_t Mesh::getArrayBufferCount() const
+{
+    return this -> arrayBufferCount;
+}
+
+size_t Mesh::getElementArrayBufferCount() const
+{
+    return this -> elementArrayBufferCount;
 }

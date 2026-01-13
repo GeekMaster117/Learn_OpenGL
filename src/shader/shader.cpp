@@ -71,17 +71,17 @@ void Shader::use()
     State::bindShaderProgram(this -> shaderProgramId);
 }
 
-void Shader::setBool(const std::string &name, bool value) const
+void Shader::setBool(const std::string &name, bool value)
 {         
     glUniform1i(glGetUniformLocation(this -> shaderProgramId, name.c_str()), (int)value); 
 }
 
-void Shader::setInt(const std::string &name, int value) const
+void Shader::setInt(const std::string &name, int value)
 { 
     glUniform1i(glGetUniformLocation(this -> shaderProgramId, name.c_str()), value); 
 }
 
-void Shader::setFloat(const std::string &name, float value) const
+void Shader::setFloat(const std::string &name, float value)
 { 
     glUniform1f(glGetUniformLocation(this -> shaderProgramId, name.c_str()), value); 
 } 

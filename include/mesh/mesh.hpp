@@ -13,17 +13,25 @@ class Mesh
 
         VertexArrayAttributeManager vaoManager;
 
+        Datatype indicesDatatype;
+        size_t arrayBufferCount;
+        size_t elementArrayBufferCount;
+
     public:
         Mesh();
 
         void destroy();
 
-        void setBufferData(const void* vertices, const size_t count, BufferTarget target, BufferUsage usage);
+        void setBufferData(const void* vertices, const Datatype datatype, const size_t count, const BufferTarget target, const BufferUsage usage);
 
         void addVertexArrayAttribute(const int index, const size_t size, const Datatype type, const bool normalised);
         void setupVertexArrayAttributes();
 
         void bindMesh() const;
+
+        Datatype getIndicesDatatype() const;
+        size_t getArrayBufferCount() const;
+        size_t getElementArrayBufferCount() const;
 };
 
 #endif
